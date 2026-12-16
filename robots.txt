@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gavamar.si/sitemap.xml
