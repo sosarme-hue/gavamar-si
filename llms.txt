@@ -8,7 +8,6 @@
 - [Comer y beber en Gavà Mar](https://gavamar.si/comer-y-beber/): Arroces y pescado frente al mar, chiringuitos de temporada, terrazas a la sombra del pinar y cafeterías de barrio.
 - [Dónde dormir en Gavà Mar](https://gavamar.si/dormir/): Hoteles frente al mar, apartamentos turísticos y alojamientos cerca del aeropuerto de Barcelona, a pocos pasos de la playa.
 - [Tiendas y servicios](https://gavamar.si/tiendas-y-servicios/): Supermercados, comercio de barrio, servicios profesionales y todo lo necesario para el día a día en Gavà Mar.
-- [Agenda de Gavà](https://gavamar.si/agenda/): Las citas del año en Gavà y en el barrio marítimo. Para fechas y horarios exactos, consulta siempre la agenda municipal.
 - [Vivir en Gavà Mar](https://gavamar.si/vivir-en-gava-mar/): Lo práctico para quien vive en el barrio: trámites municipales, escuelas, vivienda, residuos y deporte.
 - [Información práctica](https://gavamar.si/informacion-practica/): Teléfonos útiles, el clima y algunos consejos para disfrutar de Gavà Mar como un vecino más.
 - [Añade tu negocio](https://gavamar.si/anade-tu-negocio/): Si tienes un negocio en Gavà Mar, la ficha básica en la guía es gratuita. Rellena el formulario y la publicamos tras revisarla.
@@ -33,13 +32,15 @@
 - [Educación e infancia](https://gavamar.si/educacion/): Escuelas, escuela infantil, actividades para niños y clases en Gavà Mar.
 - [Ocio en Gavà Mar](https://gavamar.si/ocio/): Monumentos, huertos de ocio, música y planes diferentes en el barrio.
 - [Directorio de Gavà Mar](https://gavamar.si/directorio/): 174 negocios y profesionales del barrio, cada uno con su ficha: dirección, teléfono, web, valoración y mapa.
-- [Los campings de Gavà Mar: 40 veranos bajo los pinos](https://gavamar.si/blog/los-campings-de-gava-mar/): Del primer camping, La Pineda, en 1958, a la desaparición de Albatros y La Tortuga Ligera. Cómo fueron los veranos que hicieron el barrio.
-- [Las dunas de Gavà, un ejemplo para todo el litoral](https://gavamar.si/blog/dunas-de-gava-primer-proyecto/): Aquí se hizo el primer proyecto de recuperación dunar del área metropolitana de Barcelona. Qué se hizo y por qué hay que respetar las pasarelas.
-- [Playa para perros en Gavà: dónde está y normas](https://gavamar.si/blog/playa-para-perros-gava/): Todo sobre el espacio para perros de la Platja de Gavà: ubicación, horario de temporada y qué tienes que llevar.
-- [Qué hacer en Gavà Mar en invierno](https://gavamar.si/blog/que-hacer-en-gava-mar-en-invierno/): La playa vacía, el paseo al sol y las aves de la Murtra. Siete planes para disfrutar del barrio fuera de temporada.
-- [Cómo llegar a Gavà Mar desde Barcelona y el aeropuerto](https://gavamar.si/blog/como-llegar-a-gava-mar/): Bus L95 desde plaça Catalunya, L94, el urbano GA2, Rodalies y coche. La guía práctica para llegar sin complicarse.
+- [Los Reyes Magos llegan por mar a Gavà Mar: guía del 5 de enero](https://gavamar.si/blog/reyes-magos-llegan-por-mar-gava-mar/): El 5 de enero, a las 17.15 h, Sus Majestades desembarcan junto a la Vela. Horarios, recorrido de la Cabalgata, tramo sin caramelos y consejos para no perderte nada.
+- [El Bosque Encantado de Gavà: horarios, cómo llegar y consejos](https://gavamar.si/blog/bosque-encantado-gava-navidad/): Más de 100.000 luces en el parque Torre Lluc hasta el 5 de enero. Qué días cierra, dónde aparcar gratis y cómo ir desde Gavà Mar.
 - [La Venus de Gavà y las minas de variscita](https://gavamar.si/blog/venus-de-gava-y-las-minas/): La joya neolítica de Gavà: las minas de galería más antiguas de Europa y la figura que se ha convertido en símbolo del municipio.
-- [El blog de Gavà Mar](https://gavamar.si/blog/): Historias del barrio, consejos prácticos y planes para cada temporada.
+- [Cómo llegar a Gavà Mar desde Barcelona y el aeropuerto](https://gavamar.si/blog/como-llegar-a-gava-mar/): Bus L95 desde plaça Catalunya, L94, el urbano GA2, Rodalies y coche. La guía práctica para llegar sin complicarse.
+- [Qué hacer en Gavà Mar en invierno](https://gavamar.si/blog/que-hacer-en-gava-mar-en-invierno/): La playa vacía, el paseo al sol y las aves de la Murtra. Siete planes para disfrutar del barrio fuera de temporada.
+- [Playa para perros en Gavà: dónde está y normas](https://gavamar.si/blog/playa-para-perros-gava/): Todo sobre el espacio para perros de la Platja de Gavà: ubicación, horario de temporada y qué tienes que llevar.
+- [Las dunas de Gavà, un ejemplo para todo el litoral](https://gavamar.si/blog/dunas-de-gava-primer-proyecto/): Aquí se hizo el primer proyecto de recuperación dunar del área metropolitana de Barcelona. Qué se hizo y por qué hay que respetar las pasarelas.
+- [Los campings de Gavà Mar: 40 veranos bajo los pinos](https://gavamar.si/blog/los-campings-de-gava-mar/): Del primer camping, La Pineda, en 1958, a la desaparición de Albatros y La Tortuga Ligera. Cómo fueron los veranos que hicieron el barrio.
+- [El blog de Gavà Mar](https://gavamar.si/blog/): Historias del barrio, consejos prácticos y planes para cada temporada. Publicamos entradas nuevas cada pocos días.
 - [Dunas, marismas y pinos: un paisaje hecho por el mar](https://gavamar.si/historia/el-delta/): Antes de las casas hubo un delta. Cómo era la franja litoral de Gavà y por qué estuvo casi deshabitada durante siglos.
 - [Las minas de variscita y la Venus de Gavà](https://gavamar.si/historia/minas-de-variscita/): Hace unos 6.000 años, Gavà tenía las minas de galería más antiguas de Europa. Una historia neolítica a diez minutos de la playa.
 - [Gavà a través de los siglos](https://gavamar.si/historia/gava-a-traves-de-los-siglos/): Del castillo de Eramprunyà a la fábrica Roca: el pueblo del que nace Gavà Mar.
@@ -55,3 +56,4 @@
 - [Transporte y movilidad](https://gavamar.si/moverse/): Gavà Mar no tiene tren, pero sí varias líneas de bus hacia Barcelona, el aeropuerto y Castelldefels. Aquí tienes las líneas, las paradas del barrio, los aparcamientos y los puntos de recarga.
 - [Centros sanitarios y farmacias](https://gavamar.si/salud/): Urgencias, hospital de referencia, centros de atención primaria, farmacias del barrio y de guardia, y clínicas privadas de Gavà Mar.
 - [El tiempo en Gavà Mar](https://gavamar.si/el-tiempo/): Previsión para los próximos días, hora a hora, estado del mar, temperatura del agua, índice UV y horas de sol, actualizada al momento.
+- [Agenda de Gavà y Gavà Mar](https://gavamar.si/agenda/): Todo lo que pasa en la ciudad esta Navidad, día a día, con horarios, lugares y precios, y las fiestas fijas del resto del año.

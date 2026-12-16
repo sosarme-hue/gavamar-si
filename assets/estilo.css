@@ -83,3 +83,9 @@ form.f{display:grid;gap:12px;max-width:620px}form.f label{font-weight:700;font-s
 .fig{margin:14px 0 18px}.fig img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:16px;display:block}.fig figcaption{font-size:13px;color:#6b6b6b;margin-top:6px}
 .fig.port{max-width:340px;float:right;margin:4px 0 12px 22px}.fig.port img{aspect-ratio:4/5}@media(max-width:640px){.fig.port{float:none;margin:12px auto;max-width:100%}}
 h2,h3{clear:both}
+.dia{margin:18px 0 8px}.dia h3{background:var(--sand);padding:8px 14px;border-radius:10px;font-size:17px}
+.ev{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:10px 4px;border-bottom:1px solid var(--line)}.ev h4{margin:0 0 2px;font-size:16px}.ev p{margin:2px 0}.evh{font-weight:700;color:var(--terra2);font-size:14px}.evl{font-size:13px;color:#666}
+.tag.gm{background:#3a8fb0;color:#fff;font-size:11px;padding:2px 7px;border-radius:8px;vertical-align:middle;font-weight:600}
+@media(max-width:600px){.ev{grid-template-columns:1fr;gap:2px}}
+.posts .post{display:flex;flex-direction:column;padding:0;overflow:hidden}.posts .post img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}.posts .post .pb{padding:14px 18px 18px}.pdate{color:#777;font-size:14px;margin:0 0 10px}
+.pdate+.fig img{max-height:440px;width:100%;object-fit:cover}

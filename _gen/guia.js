@@ -1,0 +1,37 @@
+(function(){
+var t=document.querySelector('.menu-t'),n=document.querySelector('.nav');
+if(t)t.onclick=function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o)};
+var y=document.querySelectorAll('.yr');for(var i=0;i<y.length;i++)y[i].textContent=new Date().getFullYear();
+// buscador
+var f=document.querySelector('.search'),r=document.querySelector('.results');
+if(f&&window.GM_INDEX){var q=f.querySelector('input');
+ var norm=function(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')};
+ var go=function(){var k=norm(q.value.trim());if(!k){r.classList.remove('show');return}
+  var w=k.split(/\s+/),out=GM_INDEX.filter(function(p){var h=norm(p.t+' '+p.d+' '+p.k);return w.every(function(x){return h.indexOf(x)>-1})});
+  r.innerHTML=out.length?out.map(function(p){return '<a href="'+p.u+'"><b>'+p.t+'</b><small>'+p.d+'</small></a>'}).join(''):'<a href="https://www.google.com/maps/search/'+encodeURIComponent(q.value+' Gavà Mar')+'" rel="noopener">Nada en la guía. Buscar «'+q.value.replace(/</g,'')+'» en el mapa ↗</a>';
+  r.classList.add('show')};
+ q.addEventListener('input',go);f.addEventListener('submit',function(e){e.preventDefault();go();var a=r.querySelector('a');if(a&&r.querySelectorAll('a').length==1)location.href=a.href});
+}
+// tiempo (Open-Meteo, sin clave)
+var wx=document.getElementById('wx');
+if(wx){var L=wx.getAttribute('data-l')||'es',D={es:['dom','lun','mar','mié','jue','vie','sáb'],ca:['dg','dl','dt','dc','dj','dv','ds'],en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']}[L],NOW={es:'Ahora',ca:'Ara',en:'Now'}[L];
+ var ic=function(c){return c<1?'☀️':c<3?'⛅':c<4?'☁️':c<50?'🌫️':c<70?'🌧️':c<80?'🌨️':c<95?'🌦️':'⛈️'};
+ fetch('https://api.open-meteo.com/v1/forecast?latitude=41.268&longitude=2.024&current=temperature_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FMadrid&forecast_days='+((+wx.getAttribute('data-days')||5)+1))
+ .then(function(x){return x.json()}).then(function(d){var h='<div class="now">'+NOW+'<b>'+Math.round(d.current.temperature_2m)+'°</b>'+ic(d.current.weather_code)+' '+Math.round(d.current.wind_speed_10m)+' km/h</div>';
+  for(var i=1;i<d.daily.time.length;i++){var dt=new Date(d.daily.time[i]+'T12:00');h+='<div>'+D[dt.getDay()]+' '+dt.getDate()+'<b>'+Math.round(d.daily.temperature_2m_max[i])+'°</b>'+ic(d.daily.weather_code[i])+' '+Math.round(d.daily.temperature_2m_min[i])+'° · '+d.daily.precipitation_probability_max[i]+'%</div>'}
+  wx.innerHTML=h}).catch(function(){wx.innerHTML='<div class="now" style="grid-column:1/-1"><a href="https://www.meteo.cat/prediccio/municipal/080898" rel="noopener">Consulta la previsión en Meteocat ↗</a></div>'});
+}
+})();
+// página del tiempo: hora a hora, mar, sol
+(function(){var h=document.getElementById('wxh');if(!h)return;
+var ic=function(c){return c<1?'☀️':c<3?'⛅':c<4?'☁️':c<50?'🌫️':c<70?'🌧️':c<80?'🌨️':c<95?'🌦️':'⛈️'};
+fetch('https://api.open-meteo.com/v1/forecast?latitude=41.268&longitude=2.024&hourly=temperature_2m,weather_code,precipitation_probability,wind_speed_10m&daily=sunrise,sunset,uv_index_max&timezone=Europe%2FMadrid&forecast_days=2').then(function(r){return r.json()}).then(function(d){
+ var now=new Date(),i0=d.hourly.time.findIndex(function(t){return new Date(t)>=now}),o='';
+ for(var i=Math.max(i0,0);i<Math.max(i0,0)+24;i++){o+='<div><small>'+d.hourly.time[i].slice(11,16)+'</small><b>'+Math.round(d.hourly.temperature_2m[i])+'°</b>'+ic(d.hourly.weather_code[i])+'<small>'+d.hourly.precipitation_probability[i]+'% · '+Math.round(d.hourly.wind_speed_10m[i])+' km/h</small></div>'}
+ h.innerHTML=o;
+ document.getElementById('sol').innerHTML='<div>Amanecer<b>'+d.daily.sunrise[0].slice(11)+'</b></div><div>Atardecer<b>'+d.daily.sunset[0].slice(11)+'</b></div><div>Índice UV máx.<b>'+Math.round(d.daily.uv_index_max[0])+'</b></div>';
+}).catch(function(){h.innerHTML='<p>No se ha podido cargar la previsión.</p>'});
+fetch('https://marine-api.open-meteo.com/v1/marine?latitude=41.262&longitude=2.03&current=wave_height,wave_direction,wave_period,sea_surface_temperature&daily=wave_height_max&timezone=Europe%2FMadrid&forecast_days=3').then(function(r){return r.json()}).then(function(m){var c=m.current;
+ document.getElementById('mar').innerHTML='<div class="now">Agua<b>'+Math.round(c.sea_surface_temperature)+'°</b>temperatura del mar</div><div>Olas<b>'+c.wave_height.toFixed(1)+' m</b>ahora</div><div>Periodo<b>'+Math.round(c.wave_period)+' s</b></div><div>Mañana<b>'+m.daily.wave_height_max[1].toFixed(1)+' m</b>olas máx.</div><div>Pasado<b>'+m.daily.wave_height_max[2].toFixed(1)+' m</b>olas máx.</div>';
+}).catch(function(){document.getElementById('mar').innerHTML='<p>No se ha podido cargar el estado del mar.</p>'});
+})();
