@@ -22,13 +22,13 @@ PLAYAS=[
  ('Protección','Dentro de la Reserva Natural del Delta del Llobregat y de la red Natura 2000'),('Calidad del agua','Excelente según la ACA'),
  ('Servicios','Socorrismo, duchas, accesos adaptados, actividades náuticas y alquiler de sombrillas en temporada'),('Junto a','El último camping de primera línea que queda en el delta del Llobregat')],
  '<p>Pequeña y salvaje, al lado de l’Estany de la Murtra. Ideal para quien busca menos gente y paisaje de delta: dunas, carrizo y aves.</p>'),
-('platja-de-la-murtra','Platja de la Murtra','Vecina, ya en Viladecans',None,[
+('platja-de-la-murtra','Platja de la Murtra','Vecina, ya en Viladecans','estany-murtra.webp',[
  ('Municipio','Viladecans'),('Ubicación','Al este del canal de la Murtra, junto al Estany de la Murtra'),('Entorno','Natural, en el delta del Llobregat'),('Servicios','Chiringuitos y aparcamiento en temporada'),('Cómo llegar','Por la autovía de Castelldefels (C-31), desvío de la Murtra')],
  '<p>La continuación natural de la playa de Gavà hacia el aeropuerto. Ambiente tranquilo, con chiringuitos de temporada.</p>'),
-('platja-de-les-filipines','Platja de les Filipines','Viento, kitesurf y espacio protegido',None,[
+('platja-de-les-filipines','Platja de les Filipines','Viento, kitesurf y espacio protegido','remolar-filipines.webp',[
  ('Municipio','Viladecans'),('Entorno','Junto a los espacios naturales del Remolar-Filipines, en el delta del Llobregat'),('Deportes','Muy popular para windsurf y kitesurf'),('Otros','Tiene una zona naturista'),('Cómo llegar','C-31, desvío Viladecans playa; aparcamiento de temporada')],
  '<p>Para los amantes del viento y de la observación de aves. Respeta las zonas protegidas y la señalización.</p>'),
-('platja-de-castelldefels','Playa de Castelldefels','Cinco kilómetros más hacia el Garraf',None,[
+('platja-de-castelldefels','Playa de Castelldefels','Cinco kilómetros más hacia el Garraf','playa-castelldefels.webp',[
  ('Municipio','Castelldefels'),('Ubicación','Al oeste de la riera dels Canyars, continuación de la playa de Gavà'),('Entorno','Urbana, con paseo marítimo y mucha oferta de restaurantes'),('Más información','<a href="https://castelldefels.si/">castelldefels.si ↗</a>')],
  '<p>Si sigues el paseo hacia el oeste, entras en Castelldefels sin darte cuenta. Más ambiente, más chiringuitos y el Port Ginesta al final.</p>')]
 cards=''
