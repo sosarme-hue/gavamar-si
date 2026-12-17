@@ -274,15 +274,13 @@ kw='naturaleza dunas pinar pinos murtra estany laguna aves canyars delta rutas b
 # ---------- COMER
 page('/comer-y-beber/','Comer y beber','Dónde comer en Gavà Mar: arroces, chiringuitos y terrazas | Gavà Mar Sí','Comer y beber en <i>Gavà Mar</i>',
 'Arroces y pescado frente al mar, chiringuitos de temporada, terrazas a la sombra del pinar y cafeterías de barrio.',
-f'''<h2>Directorio</h2><p>Estamos dando de alta los locales de Gavà Mar uno a uno, con datos comprobados. Mientras tanto, puedes <a href="{MAPS('restaurantes')}" rel="noopener">verlos en el mapa ↗</a>.</p>
-<div class="note ok">¿Tienes un restaurante, bar o chiringuito en Gavà Mar? <a href="/anade-tu-negocio/">Añádelo gratis a la guía</a>.</div>''',
+f'''<div class="note ok">¿Tienes un restaurante, bar o chiringuito en Gavà Mar? <a href="/anade-tu-negocio/">Añádelo gratis a la guía</a>.</div>''',
 kw='comer restaurante arroz paella pescado chiringuito bar cafe terraza heladeria cenar')
 
 page('/dormir/','Dormir','Dónde dormir en Gavà Mar: hoteles y apartamentos junto al mar | Gavà Mar Sí','Dónde dormir en <i>Gavà Mar</i>',
 'Hoteles frente al mar, apartamentos turísticos y alojamientos cerca del aeropuerto de Barcelona, a pocos pasos de la playa.',
 f'''<h2>Por qué alojarse aquí</h2><ul><li>Playa y pinar a la puerta.</li><li>Muy cerca del aeropuerto de Barcelona-El Prat.</li><li>Conexión directa en bus con el centro de Barcelona.</li><li>Más tranquilo que la ciudad, también en verano.</li></ul>
-<h2>Tipos de alojamiento</h2><div class="grid g2"><div class="panel"><h3>Hoteles</h3><p>Junto al paseo marítimo y en la avenida Europa, muchos con piscina y aparcamiento.</p></div><div class="panel" id="apartamentos"><h3>Apartamentos turísticos</h3><p>Comprueba que tengan número de registro de turismo (HUT) de la Generalitat.</p></div></div>
-<p>Mientras completamos el directorio, puedes <a href="{MAPS('hoteles')}" rel="noopener">ver los alojamientos en el mapa ↗</a>.</p>
+<div class="note" id="apartamentos">Si alquilas un apartamento turístico, comprueba que tenga número de registro de turismo (HUT) de la Generalitat.</div>
 <div class="note">Consejo: en verano y en congresos de Barcelona los precios suben mucho. Reserva con antelación.</div>''',
 kw='dormir hotel apartamento alojamiento hostal aeropuerto reservar')
 
