@@ -97,7 +97,7 @@ HEADIMG={'/visitar/':('como-llegar-paseo.webp','El paseo marítimo de Gavà Mar'
 '/playas/platja-de-les-filipines/':('platja-filipines-senal.webp','Camino a las playas de la Murtra y la Pineda, junto a les Filipines'),
 '/playas/platja-de-castelldefels/':('playa-castelldefels.webp','Playa de Castelldefels, tramo de la Pineda, con kitesurf'),
 '/naturaleza/':('dunas-gava-mar.webp','Dunas protegidas en la playa de Gavà Mar'),
-'/comer-y-beber/':('comer-esparrec-gava.webp','Espárragos de Gavà en la Fira de l’Espàrrec'),
+'/comer-y-beber/':('comer-el-torreon.webp','Terraza del restaurante El Torreón, entre pinos en Gavà Mar'),
 '/dormir/':('dormir-hotel-playafels.webp','Hotel Playafels, en el paseo marítimo de Castelldefels, a unos 2 km de Gavà Mar'),
 '/tiendas-y-servicios/':('mercat-gava.webp','Mercat Municipal de Gavà, en la plaça Major'),
 '/directorio/':('tiendas-fruteria-gava.webp','Frutería de barrio en Gavà'),
@@ -406,7 +406,7 @@ INDEX_HOME=INDEX[:]
 for lang,c in HOME.items():
     chips=''.join(f'<a href="{u}"{" class=hot" if h else ""}>{n}</a>' for n,u,h in c['chips'])
     plan=''.join(f'<a class="plan" href="{u}"><b>{n} →</b><span>{d}</span></a>' for n,d,u in c['plan'])
-    PH={'/playas/':'pasarela-atardecer.webp','/naturaleza/':'dunas-gava-mar.webp','/visitar/':'como-llegar-paseo.webp','/comer-y-beber/':'comer-esparrec-gava.webp','/dormir/':'dormir-hotel-playafels.webp','/tiendas-y-servicios/':'tiendas-fruteria-gava.webp','/moverse/':'transporte-bus-gava.webp','/salud/':'hospital-viladecans.webp','/historia/':'historia-mina-neolitica.webp','/deportes/':'paseo-limite-castelldefels.webp','/inmobiliarias/':'inmobiliarias-viviendas-gava.webp','/blog/':'blog-platja-gava-mar.webp'}
+    PH={'/playas/':'pasarela-atardecer.webp','/naturaleza/':'dunas-gava-mar.webp','/visitar/':'como-llegar-paseo.webp','/comer-y-beber/':'comer-el-torreon.webp','/dormir/':'dormir-hotel-playafels.webp','/tiendas-y-servicios/':'tiendas-fruteria-gava.webp','/moverse/':'transporte-bus-gava.webp','/salud/':'hospital-viladecans.webp','/historia/':'historia-mina-neolitica.webp','/deportes/':'paseo-limite-castelldefels.webp','/inmobiliarias/':'inmobiliarias-viviendas-gava.webp','/blog/':'blog-platja-gava-mar.webp'}
     exp=''.join(f'<a class="card" href="{u}"><div class="ph">{('<img src="/img/'+PH[u]+'" alt="" loading="lazy">') if u in PH else svg(k)}</div><div class="bd"><h3>{n}</h3><p>{d}</p></div></a>' for k,n,d,u in c['exp'])
     ag=''.join(f'<div class="ev{" sun" if s else ""}"><div class="d">{m}<b>{dd}</b></div><div><span class="label" style="margin:0">Gavà</span><h3>{n}</h3><p>{d}</p></div></div>' for m,dd,n,d,s in c['ag'])
     jj=''.join(f'<a href="{u}"{" class=hot" if h else ""}><b>{n}</b><span>{d}</span></a>' for n,d,u,h in c['j'])
