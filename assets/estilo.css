@@ -137,3 +137,14 @@ figcaption{color:#595959}
 .hero figcaption,.phfig figcaption{color:#3d3d3d}
 .net .btn{background:#b04a1c}
 .foot .brand em,.net .brand em{color:#f6a27a}
+/* Buscador de cabecera */
+.top .bar{gap:18px}
+.hs{position:relative;flex:1;max-width:420px;display:flex;background:#fff;border:1px solid #dcdad0;border-radius:12px;margin:0 8px}
+.hs input{flex:1;min-width:0;border:0;padding:9px 12px;font:14px system-ui;background:none;color:var(--ink)}
+.hs input:focus{outline:2px solid var(--sea2);border-radius:11px}
+.hs button{border:0;background:none;font-size:20px;padding:0 12px;cursor:pointer;color:var(--ink)}
+.hs .hres{position:absolute;top:calc(100% + 6px);left:0;right:0;margin:0;z-index:80;box-shadow:0 14px 34px #163e3e22;max-height:70vh}
+.results a.all{background:var(--sand)}
+.sr{max-height:none}
+@media(max-width:1180px){.top .acts .pill{display:none}}
+@media(max-width:900px){.top .bar{flex-wrap:wrap}.hs{order:3;flex-basis:100%;max-width:none;margin:0 0 10px}}

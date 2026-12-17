@@ -2,11 +2,11 @@
 var t=document.querySelector('.menu-t'),n=document.querySelector('.nav');
 if(t)t.onclick=function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o)};
 var y=document.querySelectorAll('.yr');for(var i=0;i<y.length;i++)y[i].textContent=new Date().getFullYear();
-// buscador
-var f=document.querySelector('.search'),r=document.querySelector('.results');
-if(f&&window.GM_INDEX){var q=f.querySelector('input');
- var norm=function(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')};
- var stem=function(x){return x.replace(/(es|s)$/,'')};
+// buscador (portada, barra superior y página /buscar/)
+var L0=document.documentElement.lang||'es';
+var MSG={es:['Buscar en la guía…','Nada en la guía. Buscar «','» en el mapa ↗','Ver todos los resultados →','resultados para'],ca:['Cerca a la guia…','Res a la guia. Cerca «','» al mapa ↗','Veure tots els resultats →','resultats per a'],en:['Search the guide…','Nothing in the guide. Search «','» on the map ↗','See all results →','results for']}[L0]||0;
+var norm=function(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')};
+var stem=function(x){return x.replace(/(es|s)$/,'')};
  var STOP=['de','la','el','en','los','las','del','y','a','un','una','i','les','els','the','in','of','and','to','for','near','cerca','prop','donde','on'];
  var SYN=[['restaurante','restaurantes','restauracion','comer','comida','gastronomia','arroz','paella','marisco','restaurant','restaurants','food','eat','menjar','dinar','sopar'],
  ['terraza','terrazas','chiringuito','guingueta','cafe','cafeteria','terrassa','terrace'],
@@ -23,16 +23,30 @@ if(f&&window.GM_INDEX){var q=f.querySelector('input');
  ['ninos','nino','familia','infantil','nens','kids','children','family'],
  ['tiempo','meteo','temps','weather','forecast'],
  ['historia','historia','history','museo','museu','minas']];
- var go=function(){var k=norm(q.value.trim());if(!k){r.classList.remove('show');return}
+
+function gmSearch(IDX,q,lim){var k=norm(q.trim());if(!k)return [];
   var w=k.split(/\s+/).filter(function(x){return x.length>1&&STOP.indexOf(x)<0});if(!w.length)w=[k];
   var alts=w.map(function(x){var st=stem(x),a=[x,st];SYN.forEach(function(g){if(g.some(function(y){return y==x||stem(y)==st}))a=a.concat(g)});return a});
-  var out=GM_INDEX.map(function(p){var h=norm(p.t+' '+p.d+' '+p.k),t=norm(p.t),sc=0;
+  return IDX.map(function(p){var h=norm(p.t+' '+p.d+' '+p.k),t=norm(p.t),sc=0;
     for(var i=0;i<alts.length;i++){var hit=0;for(var j=0;j<alts[i].length;j++){var y=alts[i][j];if(t.indexOf(y)>-1){hit=Math.max(hit,4)}else if(h.indexOf(y)>-1){hit=Math.max(hit,1)}}if(!hit)return null;sc+=hit}
-    if(p.u.indexOf('/directorio/')!==0)sc+=2;return {p:p,s:sc}}).filter(Boolean).sort(function(a,b){return b.s-a.s}).slice(0,12).map(function(x){return x.p});
-  r.innerHTML=out.length?out.map(function(p){return '<a href="'+p.u+'"><b>'+p.t+'</b><small>'+p.d+'</small></a>'}).join(''):'<a href="https://www.google.com/maps/search/'+encodeURIComponent(q.value+' Gavà Mar')+'" rel="noopener">'+({ca:'Res a la guia. Cerca «',en:'Nothing in the guide. Search «'}[document.documentElement.lang]||'Nada en la guía. Buscar «')+q.value.replace(/</g,'')+({ca:'» al mapa ↗',en:'» on the map ↗'}[document.documentElement.lang]||'» en el mapa ↗')+'</a>';
-  r.classList.add('show')};
- q.addEventListener('input',go);f.addEventListener('submit',function(e){e.preventDefault();go();var a=r.querySelector('a');if(a&&r.querySelectorAll('a').length==1)location.href=a.href});
-}
+    if(p.u.indexOf('/directorio/')!==0)sc+=2;if(p.l&&p.l===L0)sc+=3;else if(p.l&&p.l!==L0)sc-=6;return {p:p,s:sc}}).filter(Boolean).sort(function(a,b){return b.s-a.s}).slice(0,lim||12).map(function(x){return x.p})}
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+function item(p){return '<a href="'+p.u+'"><b>'+esc(p.t)+'</b><small>'+esc(p.d)+'</small></a>'}
+function none(q){return '<a href="https://www.google.com/maps/search/'+encodeURIComponent(q+' Gavà Mar')+'" rel="noopener">'+MSG[1]+esc(q)+MSG[2]+'</a>'}
+var SP=L0==='es'?'/buscar/':'/'+L0+'/buscar/';var IDXP=null;function idx(cb){if(window.GM_INDEX)return cb(window.GM_INDEX);if(!IDXP)IDXP=fetch('/assets/indice.json?v='+(document.querySelector('link[href*="estilo.css"]').href.split('v=')[1]||'')).then(function(r){return r.json()});IDXP.then(cb)}
+function bind(f,r,lim){if(!f||!r)return;var q=f.querySelector('input');
+  var go=function(){var v=q.value.trim();if(!v){r.classList.remove('show');return}idx(function(I){var out=gmSearch(I,v,lim);r.innerHTML=(out.length?out.map(item).join('')+(out.length>=lim?'<a class="all" href="'+SP+'?q='+encodeURIComponent(v)+'"><b>'+MSG[3]+'</b></a>':''):none(v));r.classList.add('show')})};
+  q.addEventListener('input',go);q.addEventListener('focus',function(){idx(function(){})});
+  f.addEventListener('submit',function(e){e.preventDefault();location.href=SP+'?q='+encodeURIComponent(q.value.trim())});
+  document.addEventListener('click',function(e){if(!f.contains(e.target)&&!r.contains(e.target))r.classList.remove('show')});
+  q.addEventListener('keydown',function(e){if(e.key==='Escape'){r.classList.remove('show');q.blur()}})}
+bind(document.querySelector('.search'),document.querySelector('.search~.results'),8);
+bind(document.querySelector('.hs'),document.querySelector('.hs .hres'),8);
+var B=document.getElementById('buscar');
+if(B){var qs=new URLSearchParams(location.search).get('q')||'',bi=document.querySelector('.hs input'),bq=document.getElementById('bq');if(bq){bq.value=qs;bq.focus()}if(bi)bi.value=qs;
+  var run=function(v){if(!v){B.innerHTML='';return}idx(function(I){var out=gmSearch(I,v,200);var pages=out.filter(function(p){return p.u.indexOf('/directorio/')!==0}),biz=out.filter(function(p){return p.u.indexOf('/directorio/')===0});
+    B.innerHTML='<p class="small">'+out.length+' '+MSG[4]+' «'+esc(v)+'»</p>'+(pages.length?'<h2>'+({es:'Secciones y artículos',ca:'Seccions i articles',en:'Sections and articles'}[L0])+'</h2><div class="results show sr">'+pages.map(item).join('')+'</div>':'')+(biz.length?'<h2>'+({es:'Negocios',ca:'Negocis',en:'Businesses'}[L0])+' ('+biz.length+')</h2><div class="results show sr">'+biz.map(item).join('')+'</div>':'')+(out.length?'':'<div class="results show sr">'+none(v)+'</div>')})};
+  run(qs);var bf=document.getElementById('bform');if(bf)bf.addEventListener('submit',function(e){e.preventDefault();var v=bq.value.trim();history.replaceState(null,'',SP+'?q='+encodeURIComponent(v));run(v)})}
 // tiempo (Open-Meteo, sin clave)
 var wx=document.getElementById('wx');
 if(wx){var L=wx.getAttribute('data-l')||'es',D={es:['dom','lun','mar','mié','jue','vie','sáb'],ca:['dg','dl','dt','dc','dj','dv','ds'],en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']}[L],NOW={es:'Ahora',ca:'Ara',en:'Now'}[L];

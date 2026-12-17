@@ -83,6 +83,7 @@ def header(path,lang):
         else: nav+=f'<li><a href="{u}"{cur}>{_mt(n,lang)}</a></li>'
     return f'''<a class="skip" href="#main">Saltar al contenido</a>
 <header class="top"><div class="w bar"><a class="brand" href="{HOMES[lang]}">{LOGO}<span>Gavà Mar <em>Sí</em><small>{t['sub']}</small></span></a>
+<form class="hs" role="search" action="{"/buscar/" if lang=="es" else HOMES[lang]+"buscar/"}" method="get"><input type="search" name="q" placeholder="{ {'es':'Buscar: restaurantes, farmacia, bus, playa…','ca':'Cerca: restaurants, farmàcia, bus, platja…','en':'Search: restaurants, pharmacy, bus, beach…'}[lang] }" aria-label="{ {'es':'Buscar en la guía','ca':'Cercar a la guia','en':'Search the guide'}[lang] }" autocomplete="off"><button type="submit" aria-label="{ {'es':'Buscar','ca':'Cercar','en':'Search'}[lang] }">⌕</button><div class="results hres" aria-live="polite"></div></form>
 <div class="acts"><a class="pill" href="https://guias.ai/es/servicios/?origen=gavamar.si" rel="noopener">{t['biz']}</a><nav class="lang" aria-label="Idioma">{langs}</nav><a class="btn" href="/anade-tu-negocio/">{t['add']}</a><button class="menu-t" aria-expanded="false" aria-controls="nav">☰ {t['menu']}</button></div></div>
 <nav class="nav" id="nav" aria-label="Principal"><ul class="w">{nav}</ul></nav></header>'''
 
@@ -497,6 +498,12 @@ os.makedirs(OUT+'/404tmp',exist_ok=True)
 doc('/404tmp/','Página no encontrada | Gavà Mar Sí','No encontramos esta página.','<section class="phead"><div class="w"><span class="label">Error 404</span><h1>Esta página se ha ido <i>a la playa.</i></h1><p class="lead">No la encontramos. Prueba desde la portada o el buscador.</p><a class="btn" href="/">Ir a la portada</a></div></section>')
 shutil.move(OUT+'/404tmp/index.html',OUT+'/404.html'); os.rmdir(OUT+'/404tmp')
 open(OUT+'/img/favicon.svg','w').write(LOGO.replace('width="44" height="44" ','').replace(' aria-hidden="true"',' xmlns="http://www.w3.org/2000/svg"'))
+_IDX=[dict(e,l='es') if e['u'] in (TPATHS if 'TPATHS' in globals() else []) else e for e in INDEX_HOME]+(TINDEX if 'TINDEX' in globals() else [])
+open(OUT+'/assets/indice.json','w').write(json.dumps(_IDX,ensure_ascii=False,separators=(',',':')))
+for _l,_hp in HOMES.items():
+    _bp='/buscar/' if _l=='es' else _hp+'buscar/'
+    _t={'es':('Buscar en Gavà Mar Sí','Buscar','Busca negocios, playas, transporte, salud y todo lo que hay en la guía.'),'ca':('Cerca a Gavà Mar Sí','Cercar','Cerca negocis, platges, transport, salut i tot el que hi ha a la guia.'),'en':('Search Gavà Mar Sí','Search','Find businesses, beaches, transport, health and everything in the guide.')}[_l]
+    doc(_bp,_t[0],_t[2],f'''<section class="phead"><div class="w"><h1>{_t[0].replace('Gavà Mar Sí','<i>Gavà Mar Sí</i>')}</h1><p class="lead">{_t[2]}</p><form id="bform" class="search" role="search"><input id="bq" type="search" aria-label="{_t[1]}" autocomplete="off"><button class="btn" type="submit">{_t[1]}</button></form></div></section><div class="w page"><article class="prose" id="buscar" aria-live="polite"></article></div>''',lang=_l,extra_head='<meta name="robots" content="noindex,follow">')
 urls=list(dict.fromkeys(list(HOMES.values())+[p[0] for p in PAGES]+['/directorio/'+x['slug']+'/' for x in BIZ]))
 # lastmod real: se mantiene la fecha anterior si la página no ha cambiado; si cambia, la fecha de hoy (Madrid); los artículos, nunca antes de su fecha
 import datetime as _dt, re as _r2

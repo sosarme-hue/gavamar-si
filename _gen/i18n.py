@@ -124,7 +124,7 @@ def _lk(s,lang):
     for p in sorted(TPATHS,key=len,reverse=True):
         s=s.replace(f'href="{p}"',f'href="/{lang}{p}"').replace(f'href="{p}#',f'href="/{lang}{p}#')
     return s
-LANGPAGE={}; ALT={}
+LANGPAGE={}; ALT={}; TINDEX=[]
 for p in list(PAGES):
     if p[0] not in TPATHS: continue
     ALT[p[0]]={'es':p[0]}
@@ -132,6 +132,7 @@ for p in list(PAGES):
         path,label,title,h1,lead,prose,aside,desc,crumb=p
         np=(f'/{lang}{path}',LABEL[lang].get(label,label),_tr(title,lang),_tr(h1,lang),_tr(lead,lang),_lk(_tr(prose,lang),lang),_lk(_tr(aside,lang),lang),_tr(desc,lang),_lk(_tr(crumb,lang),lang) if crumb else None)
         PAGES.append(np); LANGPAGE[np[0]]=lang; ALT[p[0]][lang]=np[0]
+        TINDEX.append({'u':np[0],'t':np[3].replace('<i>','').replace('</i>',''),'d':np[4][:110],'k':np[1],'l':lang})
         hi=HEADIMG.get(path)
         if hi: HEADIMG[np[0]]=(hi[0],_tr(hi[1],lang))
 for k,v in list(ALT.items()):
