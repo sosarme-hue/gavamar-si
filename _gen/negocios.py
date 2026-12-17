@@ -1,5 +1,5 @@
 # Directorio de negocios a partir de /tmp/gm-negocios.json (Google Business Profile vía OpenSEO, 16-12-2026)
-import json as _j, re as _re, unicodedata as _u
+import json as _j, re as _re, unicodedata as _u, urllib.parse as _up
 RAW=_j.load(open(BASE+'/data/gm-negocios.json'))
 def slug(s):
     s=_u.normalize('NFD',s.lower()); s=''.join(c for c in s if _u.category(c)!='Mn')
@@ -84,6 +84,7 @@ def ficha(b):
 <div class="w page"><article class="prose"><h2>Ficha</h2><table class="tbl ficha">{rows}</table>
 <iframe class="map" loading="lazy" title="Mapa de {html.escape(b["title"])}" src="https://maps.google.com/maps?q={b["latitude"]},{b["longitude"]}&z=16&output=embed"></iframe>
 <div class="note">Datos recogidos de fuentes públicas en diciembre de 2026. ¿Es tu negocio? <a href="/anade-tu-negocio/">Completa o corrige tu ficha gratis</a>: horario, fotos, carta, idiomas…</div>
+<p class="baja" style="font-size:14px;margin:-.4rem 0 1.4rem"><a href="/tu-opinion/?baja=1&amp;pagina={_up.quote(b["title"]+" — "+SITE+path)}" rel="nofollow" style="color:#5b6b75">¿Es tu negocio y prefieres no aparecer? Solicita la baja →</a></p>
 {'<h2>Más en '+st+'</h2>'+fichas_cards(near) if near else ''}</article><aside class="aside">{ASIDE_STD}</aside></div>'''
     doc(path,f'{b["title"]} · {b["cat_es"]} en Gavà Mar | Gavà Mar Sí',f'{b["title"]}: {b["cat_es"].lower()} en Gavà Mar. Dirección, teléfono, web, valoración y mapa.',body,
         extra_head='<script type="application/ld+json">'+_j.dumps(ld,ensure_ascii=False)+'</script>')
