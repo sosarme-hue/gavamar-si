@@ -107,5 +107,16 @@ def ficha(b):
 <div class="note">Datos recogidos de fuentes públicas en diciembre de 2026. ¿Es tu negocio? <a href="/anade-tu-negocio/">Completa o corrige tu ficha gratis</a>: horario, fotos, carta, idiomas…</div>
 <p class="baja" style="font-size:14px;margin:-.4rem 0 1.4rem"><a href="/tu-opinion/?baja=1&amp;pagina={_up.quote(b["title"]+" — "+SITE+path)}" rel="nofollow" style="color:#5b6b75">¿Es tu negocio y prefieres no aparecer? Solicita la baja →</a></p>
 {'<h2>Más en '+st+'</h2>'+fichas_cards(near) if near else ''}</article><aside class="aside">{ASIDE_STD}</aside></div>'''
+    if 'ALT' in globals():
+        ALT[path]={'es':path,'ca':'/ca'+path,'en':'/en'+path}; ALT['/ca'+path]=ALT[path]; ALT['/en'+path]=ALT[path]
     doc(path,f'{b["title"]} · {b["cat_es"]} en Gavà Mar | Gavà Mar Sí',f'{b["title"]}: {b["cat_es"].lower()} en Gavà Mar. Dirección, teléfono, web, valoración y mapa.',body,
         extra_head='<script type="application/ld+json">'+_j.dumps(ld,ensure_ascii=False)+'</script>'+bc_ld(BC))
+    if 'ALT' in globals():
+        for lg,i in (('ca',0),('en',1)):
+            ct=CAT_T.get(b['cat_es'],(b['cat_es'],b['cat_es']))[i]
+            ttl=f'{b["title"]} · {ct} '+('a' if lg=='ca' else 'in')+' Gavà Mar | Gavà Mar Sí'
+            dsc=f'{b["title"]}: {ct.lower()} '+('a Gavà Mar. Adreça, telèfon, web, valoració i mapa.' if lg=='ca' else 'in Gavà Mar. Address, phone, website, rating and map.')
+            st2=SEC_T.get(st,(st,st))[i]
+            bc2=[({'ca':'Inici','en':'Home'}[lg],HOMES[lg]),({'ca':'Directori','en':'Directory'}[lg],'/directorio/'),(st2,su),(b['title'],'/'+lg+path)]
+            doc('/'+lg+path,ttl,dsc,ficha_tr(body,lg),lang=lg,extra_head='<script type="application/ld+json">'+_j.dumps(ld,ensure_ascii=False)+'</script>'+bc_ld(bc2))
+            TINDEX.append({'u':'/'+lg+path,'t':b['title'],'d':ct+' · '+a,'k':ct+' '+b['cat_es'],'l':lg})

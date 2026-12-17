@@ -81,3 +81,115 @@
 - [Getting around](https://gavamar.si/en/moverse/): Gavà Mar has no train station, but several bus lines run to Barcelona, the airport and Castelldefels. Here are the lines, the local stops, parking and EV charging points.
 - [Centres sanitaris i farmàcies](https://gavamar.si/ca/salud/): Urgències, hospital de referència, centres d’atenció primària, farmàcies del barri i de guàrdia, i clíniques privades de Gavà Mar.
 - [Healthcare and pharmacies](https://gavamar.si/en/salud/): Emergencies, the local hospital, primary care centres, neighbourhood and on-duty pharmacies, and private clinics in Gavà Mar.
+- [Què veure a Gavà Mar](https://gavamar.si/ca/visitar/): El barri mariner de Gavà no té monuments de postal: té una cosa millor, quilòmetres de platja amb dunes, una pineda que arriba fins a la sorra i un passeig per recórrer-lo a peu o en bici.
+- [What to see in Gavà Mar](https://gavamar.si/en/visitar/): Gavà’s seaside neighbourhood has no postcard monuments: it has something better, kilometres of beach with dunes, a pine wood that reaches the sand and a promenade to explore on foot or by bike.
+- [Gavà Mar en un dia](https://gavamar.si/ca/gava-mar-en-un-dia/): Una proposta senzilla, sense cotxe si vols, per conèixer la platja, la pineda i el patrimoni de Gavà en una sola jornada.
+- [Gavà Mar in a day](https://gavamar.si/en/gava-mar-en-un-dia/): A simple plan, car-free if you like, to see the beach, the pine wood and Gavà’s heritage in a single day.
+- [Dunes, pins i llacunes](https://gavamar.si/ca/naturaleza/): Gavà Mar és un dels pocs trams del litoral metropolità on el paisatge natural de la costa encara és a la vista: dunes vives, pineda i aiguamolls.
+- [Dunes, pines and lagoons](https://gavamar.si/en/naturaleza/): Gavà Mar is one of the few stretches of the metropolitan coast where the natural coastal landscape is still on view: living dunes, pine woods and wetlands.
+- [Menjar i beure a Gavà Mar](https://gavamar.si/ca/comer-y-beber/): Arrossos i peix davant del mar, xiringuitos de temporada, terrasses a l’ombra de la pineda i cafeteries de barri.
+- [Food and drink in Gavà Mar](https://gavamar.si/en/comer-y-beber/): Rice dishes and fish by the sea, seasonal beach bars, terraces in the shade of the pines and neighbourhood cafés.
+- [On dormir a Gavà Mar](https://gavamar.si/ca/dormir/): Hotels davant del mar, apartaments turístics i allotjaments a prop de l’aeroport de Barcelona, a poques passes de la platja.
+- [Where to stay in Gavà Mar](https://gavamar.si/en/dormir/): Seafront hotels, holiday apartments and accommodation near Barcelona airport, a few steps from the beach.
+- [Botigues i serveis](https://gavamar.si/ca/tiendas-y-servicios/): Supermercats, comerç de barri, serveis professionals i tot el necessari per al dia a dia a Gavà Mar.
+- [Shops and services](https://gavamar.si/en/tiendas-y-servicios/): Supermarkets, local shops, professional services and everything you need day to day in Gavà Mar.
+- [Viure a Gavà Mar](https://gavamar.si/ca/vivir-en-gava-mar/): El pràctic per a qui viu al barri: tràmits municipals, escoles, habitatge, residus i esport.
+- [Living in Gavà Mar](https://gavamar.si/en/vivir-en-gava-mar/): Practical information for residents: council paperwork, schools, housing, waste and sport.
+- [Informació pràctica](https://gavamar.si/ca/informacion-practica/): Telèfons útils, el clima i alguns consells per gaudir de Gavà Mar com un veí més.
+- [Practical information](https://gavamar.si/en/informacion-practica/): Useful phone numbers, the weather and a few tips to enjoy Gavà Mar like a local.
+- [Afegeix el teu negoci](https://gavamar.si/ca/anade-tu-negocio/): Si tens un negoci a Gavà Mar, la fitxa bàsica a la guia és gratuïta. Omple el formulari i la publicarem després de revisar-la.
+- [List your business](https://gavamar.si/en/anade-tu-negocio/): If you have a business in Gavà Mar, a basic listing in the guide is free. Fill in the form and we will publish it after checking it.
+- [Col·labora amb la guia](https://gavamar.si/ca/colabora/): Envia un esdeveniment, proposa una idea o uneix-te al projecte. Aquesta guia la fem entre tots.
+- [Contribute to the guide](https://gavamar.si/en/colabora/): Send an event, suggest an idea or join the project. We make this guide together.
+- [La teva opinió](https://gavamar.si/ca/tu-opinion/): Un horari que ha canviat, un local que ha tancat, una idea per a la guia? Explica’ns-ho.
+- [Your feedback](https://gavamar.si/en/tu-opinion/): Opening hours that have changed, a venue that has closed, an idea for the guide? Tell us.
+- [Normes de la comunitat](https://gavamar.si/ca/normas/): Perquè la guia sigui útil i fiable per a tothom.
+- [Community rules](https://gavamar.si/en/normas/): So that the guide is useful and reliable for everyone.
+- [Qui som](https://gavamar.si/ca/quienes-somos/): Gavà Mar Sí és un web ciutadà i independent sobre el barri marítim de Gavà, part de la xarxa de guies locals .si de Guias.ai.
+- [About us](https://gavamar.si/en/quienes-somos/): Gavà Mar Sí is an independent community website about Gavà’s seaside neighbourhood, part of the Guias.ai network of local .si guides.
+- [Avís legal](https://gavamar.si/ca/aviso-legal/): Condicions d’ús de gavamar.si.
+- [Legal notice](https://gavamar.si/en/aviso-legal/): Terms of use of gavamar.si.
+- [Política de privacitat](https://gavamar.si/ca/politica-de-privacidad/): Com tractem les teves dades.
+- [Privacy policy](https://gavamar.si/en/politica-de-privacidad/): How we handle your data.
+- [Política de galetes](https://gavamar.si/ca/politica-de-cookies/): Quines galetes fa servir aquest web.
+- [Cookie policy](https://gavamar.si/en/politica-de-cookies/): Which cookies this website uses.
+- [Crèdits de les fotos](https://gavamar.si/ca/creditos-de-las-fotos/): Autoria i llicència de les imatges de la guia.
+- [Photo credits](https://gavamar.si/en/creditos-de-las-fotos/): Authorship and licence of the guide’s images.
+- [Esports a Gavà Mar](https://gavamar.si/ca/deportes/): El passeig, la sorra i el vent converteixen Gavà Mar en un gimnàs a l’aire lliure. I a més hi ha clubs de tennis i pàdel, hípica, gimnasos i estudis de ioga i pilates.
+- [Sport in Gavà Mar](https://gavamar.si/en/deportes/): The promenade, the sand and the wind turn Gavà Mar into an open-air gym. There are also tennis and padel clubs, riding, gyms and yoga and pilates studios.
+- [Immobiliàries a Gavà Mar](https://gavamar.si/ca/inmobiliarias/): Agències per comprar, vendre o llogar a Gavà Mar, gairebé totes a l’avinguda del Mar. Fitxes amb adreça, telèfon i web.
+- [Estate agents in Gavà Mar](https://gavamar.si/en/inmobiliarias/): Agencies to buy, sell or rent in Gavà Mar, nearly all on avinguda del Mar. Listings with address, phone and website.
+- [Salut i benestar](https://gavamar.si/ca/salud-y-bienestar/): Farmàcies, dentistes, metges, veterinaris, perruqueries, estètica, massatges i spa a Gavà Mar.
+- [Health and wellbeing](https://gavamar.si/en/salud-y-bienestar/): Pharmacies, dentists, doctors, vets, hairdressers, beauty, massage and spa in Gavà Mar.
+- [Professionals i empreses](https://gavamar.si/ca/profesionales/): Arquitectes, reformes, informàtica, jardineria, advocats, consultores, traductors, fotògrafs i més, amb seu a Gavà Mar.
+- [Professionals and companies](https://gavamar.si/en/profesionales/): Architects, builders, IT, gardening, lawyers, consultants, translators, photographers and more, based in Gavà Mar.
+- [Educació i infància](https://gavamar.si/ca/educacion/): Escoles, escola bressol, activitats per a infants i classes a Gavà Mar.
+- [Education and children](https://gavamar.si/en/educacion/): Schools, nursery, children’s activities and classes in Gavà Mar.
+- [Oci a Gavà Mar](https://gavamar.si/ca/ocio/): Monuments, horts d’oci, música i plans diferents al barri.
+- [Leisure in Gavà Mar](https://gavamar.si/en/ocio/): Monuments, allotments, music and different things to do in the neighbourhood.
+- [Directori de Gavà Mar](https://gavamar.si/ca/directorio/): 169 negocis i professionals del barri, cadascun amb la seva fitxa: adreça, telèfon, web, valoració i mapa.
+- [Gavà Mar directory](https://gavamar.si/en/directorio/): 169 local businesses and professionals, each with a listing: address, phone, website, rating and map.
+- [Els Reis d’Orient arriben per mar a Gavà Mar: guia del 5 de gener](https://gavamar.si/ca/blog/reyes-magos-llegan-por-mar-gava-mar/): El 5 de gener, a les 17.15 h, Ses Majestats desembarquen al costat de la Vela. Horaris, recorregut de la Cavalcada, tram sense caramels i consells per no perdre-us res.
+- [The Three Kings arrive by sea in Gavà Mar: guide to 5 January](https://gavamar.si/en/blog/reyes-magos-llegan-por-mar-gava-mar/): On 5 January at 5.15 pm, Their Majesties land next to the Vela. Times, the parade route, a sweet-free stretch and tips so you don’t miss a thing.
+- [El Bosc Encantat de Gavà: horaris, com arribar-hi i consells](https://gavamar.si/ca/blog/bosque-encantado-gava-navidad/): Més de 100.000 llums al parc Torre Lluc fins al 5 de gener. Quins dies tanca, on aparcar gratis i com anar-hi des de Gavà Mar.
+- [Gavà’s Enchanted Forest: times, getting there and tips](https://gavamar.si/en/blog/bosque-encantado-gava-navidad/): Over 100,000 lights in Torre Lluc park until 5 January. Which days it is closed, where to park for free and how to get there from Gavà Mar.
+- [La Venus de Gavà i les mines de variscita](https://gavamar.si/ca/blog/venus-de-gava-y-las-minas/): La joia neolítica de Gavà: les mines de galeria més antigues d’Europa i la figura que s’ha convertit en símbol del municipi.
+- [The Venus of Gavà and the variscite mines](https://gavamar.si/en/blog/venus-de-gava-y-las-minas/): Gavà’s Neolithic gem: the oldest gallery mines in Europe and the figure that has become the town’s symbol.
+- [Com arribar a Gavà Mar des de Barcelona i l’aeroport](https://gavamar.si/ca/blog/como-llegar-a-gava-mar/): Bus L95 des de la plaça Catalunya, L94, l’urbà GA2, Rodalies i cotxe. La guia pràctica per arribar-hi sense complicacions.
+- [Getting to Gavà Mar from Barcelona and the airport](https://gavamar.si/en/blog/como-llegar-a-gava-mar/): L95 bus from plaça Catalunya, L94, the GA2 town bus, Rodalies trains and car. The practical guide to getting there easily.
+- [Què fer a Gavà Mar a l’hivern](https://gavamar.si/ca/blog/que-hacer-en-gava-mar-en-invierno/): La platja buida, el passeig al sol i els ocells de la Murtra. Set plans per gaudir del barri fora de temporada.
+- [Things to do in Gavà Mar in winter](https://gavamar.si/en/blog/que-hacer-en-gava-mar-en-invierno/): The empty beach, the sunny promenade and the birds of la Murtra. Seven ideas to enjoy the neighbourhood out of season.
+- [Platja per a gossos a Gavà: on és i normes](https://gavamar.si/ca/blog/playa-para-perros-gava/): Tot sobre l’espai per a gossos de la Platja de Gavà: ubicació, horari de temporada i què has de portar.
+- [Dog beach in Gavà: where it is and the rules](https://gavamar.si/en/blog/playa-para-perros-gava/): All about the dog area on Platja de Gavà: location, seasonal hours and what to bring.
+- [Les dunes de Gavà, un exemple per a tot el litoral](https://gavamar.si/ca/blog/dunas-de-gava-primer-proyecto/): Aquí es va fer el primer projecte de recuperació dunar de l’àrea metropolitana de Barcelona. Què s’hi va fer i per què cal respectar les passeres.
+- [Gavà’s dunes, an example for the whole coast](https://gavamar.si/en/blog/dunas-de-gava-primer-proyecto/): The first dune restoration project in the Barcelona metropolitan area was carried out here. What was done and why you should stay on the boardwalks.
+- [Els càmpings de Gavà Mar: 40 estius sota els pins](https://gavamar.si/ca/blog/los-campings-de-gava-mar/): Del primer càmping, La Pineda, el 1958, a la desaparició d’Albatros i La Tortuga Ligera. Com van ser els estius que van fer el barri.
+- [The campsites of Gavà Mar: 40 summers under the pines](https://gavamar.si/en/blog/los-campings-de-gava-mar/): From the first campsite, La Pineda, in 1958, to the disappearance of Albatros and La Tortuga Ligera. The summers that made the neighbourhood.
+- [El blog de Gavà Mar](https://gavamar.si/ca/blog/): Històries del barri, consells pràctics i plans per a cada temporada. Publiquem entrades noves cada pocs dies.
+- [The Gavà Mar blog](https://gavamar.si/en/blog/): Neighbourhood stories, practical tips and ideas for every season. We post new entries every few days.
+- [Dunes, maresmes i pins: un paisatge fet pel mar](https://gavamar.si/ca/historia/el-delta/): Abans de les cases hi va haver un delta. Com era la franja litoral de Gavà i per què va estar gairebé deshabitada durant segles.
+- [Dunes, marshes and pines: a landscape made by the sea](https://gavamar.si/en/historia/el-delta/): Before the houses there was a delta. What Gavà’s coastal strip was like and why it was almost uninhabited for centuries.
+- [Les mines de variscita i la Venus de Gavà](https://gavamar.si/ca/historia/minas-de-variscita/): Fa uns 6.000 anys, Gavà tenia les mines de galeria més antigues d’Europa. Una història neolítica a deu minuts de la platja.
+- [The variscite mines and the Venus of Gavà](https://gavamar.si/en/historia/minas-de-variscita/): Some 6,000 years ago, Gavà had the oldest gallery mines in Europe. A Neolithic story ten minutes from the beach.
+- [Gavà a través dels segles](https://gavamar.si/ca/historia/gava-a-traves-de-los-siglos/): Del castell d’Eramprunyà a la fàbrica Roca: el poble del qual neix Gavà Mar.
+- [Gavà through the centuries](https://gavamar.si/en/historia/gava-a-traves-de-los-siglos/): From Eramprunyà Castle to the Roca factory: the town Gavà Mar grew out of.
+- [La Ciutat de Repòs i de Vacances](https://gavamar.si/ca/historia/ciutat-de-repos-i-vacances/): El gran projecte del GATCPAC per convertir la costa de Gavà en la platja dels treballadors de Barcelona.
+- [The City of Rest and Holidays](https://gavamar.si/en/historia/ciutat-de-repos-i-vacances/): GATCPAC’s grand plan to turn Gavà’s coast into the beach for Barcelona’s workers.
+- [El restaurant que va donar nom al barri](https://gavamar.si/ca/historia/el-restaurante-gavamar/): 1947–1966: el restaurant Gavamar, la primera llicència del 1948, l’autovia i el pla de La Pineda.
+- [The restaurant that named the neighbourhood](https://gavamar.si/en/historia/el-restaurante-gavamar/): 1947–1966: the Gavamar restaurant, the first licence in 1948, the motorway and the La Pineda plan.
+- [Quaranta estius de càmpings](https://gavamar.si/ca/historia/los-campings/): La Pineda, Albatros, La Tortuga Ligera i Càmping Gavà: els càmpings que van omplir la pineda.
+- [Forty summers of campsites](https://gavamar.si/en/historia/los-campings/): La Pineda, Albatros, La Tortuga Ligera and Camping Gavà: the campsites that filled the pine wood.
+- [De Pine Beach a Llevant Mar](https://gavamar.si/ca/historia/las-urbanizaciones/): Com es va construir el barri: les primeres torres, les cases unifamiliars, Central Mar i l’últim sector pendent.
+- [From Pine Beach to Llevant Mar](https://gavamar.si/en/historia/las-urbanizaciones/): How the neighbourhood was built: the first tower blocks, the detached houses, Central Mar and the last remaining sector.
+- [L’aeroport i la lluita veïnal](https://gavamar.si/ca/historia/el-aeropuerto/): La tercera pista, els bloquejos del 2004 i una reivindicació que continua viva.
+- [The airport and the residents’ fight](https://gavamar.si/en/historia/el-aeropuerto/): The third runway, the 2004 blockades and a campaign that is still alive.
+- [El passeig marítim que va salvar les dunes](https://gavamar.si/ca/historia/paseo-maritimo-y-dunas/): Imma Jansana, el premi FAD i el primer projecte de recuperació dunar de l’àrea metropolitana.
+- [The promenade that saved the dunes](https://gavamar.si/en/historia/paseo-maritimo-y-dunas/): Imma Jansana, the FAD award and the first dune restoration project in the metropolitan area.
+- [L’Estany de la Murtra](https://gavamar.si/ca/historia/estany-de-la-murtra/): Una de les zones humides més antigues del delta del Llobregat, entre Gavà i Viladecans.
+- [The Murtra lagoon](https://gavamar.si/en/historia/estany-de-la-murtra/): One of the oldest wetlands in the Llobregat delta, between Gavà and Viladecans.
+- [El barri d’avui](https://gavamar.si/ca/historia/el-barrio-de-hoy/): D’urbanització d’estiu a barri per viure-hi tot l’any.
+- [The neighbourhood today](https://gavamar.si/en/historia/el-barrio-de-hoy/): From summer development to a year-round neighbourhood.
+- [Història de Gavà Mar](https://gavamar.si/ca/historia/): De les maresmes del delta i les mines neolítiques a la ciutat de vacances del GATCPAC, els càmpings, la lluita contra el soroll de l’aeroport i el barri entre pins d’avui. Onze capítols i una cronologia.
+- [History of Gavà Mar](https://gavamar.si/en/historia/): From the delta marshes and Neolithic mines to GATCPAC’s holiday city, the campsites, the fight against airport noise and today’s neighbourhood among the pines. Eleven chapters and a timeline.
+- [El temps a Gavà Mar](https://gavamar.si/ca/el-tiempo/): Previsió per als pròxims dies, hora a hora, estat del mar, temperatura de l’aigua, índex UV i hores de sol, actualitzada al moment.
+- [Weather in Gavà Mar](https://gavamar.si/en/el-tiempo/): Forecast for the coming days, hour by hour, sea conditions, water temperature, UV index and hours of sunshine, updated live.
+- [Agenda de Gavà i Gavà Mar](https://gavamar.si/ca/agenda/): Tot el que passa a la ciutat aquest Nadal, dia a dia, amb horaris, llocs i preus, i les festes fixes de la resta de l’any.
+- [What’s on in Gavà and Gavà Mar](https://gavamar.si/en/agenda/): Everything happening in town this Christmas, day by day, with times, places and prices, plus the fixed festivals for the rest of the year.
+- [Un dia a Gavà Mar](https://gavamar.si/ca/experiencias/un-dia-en-gava-mar/): Platja, pineda, arròs davant del mar i posta de sol: la jornada perfecta al barri, pas a pas.
+- [A day in Gavà Mar](https://gavamar.si/en/experiencias/un-dia-en-gava-mar/): Beach, pine woods, paella by the sea and sunset: the perfect day in the neighbourhood, step by step.
+- [Restaurants davant del mar](https://gavamar.si/ca/experiencias/restaurantes-frente-al-mar/): Arrossos, peix i marisc amb els peus gairebé a la sorra. Els restaurants de primera línia de Gavà Mar.
+- [Seafront restaurants](https://gavamar.si/en/experiencias/restaurantes-frente-al-mar/): Rice dishes, fish and seafood with your feet almost in the sand. Gavà Mar’s seafront restaurants.
+- [Les millors terrasses](https://gavamar.si/ca/experiencias/mejores-terrazas/): Terrasses sota els pins, xiringuitos sobre la sorra i cafès al sol: on seure a Gavà Mar.
+- [The best terraces](https://gavamar.si/en/experiencias/mejores-terrazas/): Terraces under the pines, beach bars on the sand and sunny cafés: where to sit in Gavà Mar.
+- [Viure a Gavà Mar](https://gavamar.si/ca/experiencias/vivir-en-gava-mar/): Cases entre pins, platja a la porta i Barcelona a 30 minuts. Com és el dia a dia al barri.
+- [Living in Gavà Mar](https://gavamar.si/en/experiencias/vivir-en-gava-mar/): Houses among the pines, the beach on your doorstep and Barcelona 30 minutes away. What daily life is like in the neighbourhood.
+- [Passejos entre dunes](https://gavamar.si/ca/experiencias/paseos-entre-dunas/): Passeres de fusta, dunes protegides, pineda i llacunes: les millors rutes a peu i en bici.
+- [Walks among the dunes](https://gavamar.si/en/experiencias/paseos-entre-dunas/): Wooden boardwalks, protected dunes, pine woods and lagoons: the best routes on foot and by bike.
+- [Gavà Mar amb nens](https://gavamar.si/ca/experiencias/gava-mar-con-ninos/): Platja tranquil·la, parcs, karts, patins i activitats: plans per anar-hi amb nens.
+- [Gavà Mar with children](https://gavamar.si/en/experiencias/gava-mar-con-ninos/): A quiet beach, parks, go-karts, skates and activities: ideas for going with children.
+- [Escapades romàntiques](https://gavamar.si/ca/experiencias/escapadas-romanticas/): Hotel davant del mar, passeig a la posta de sol i sopar amb vistes: una escapada en parella a 20 minuts de Barcelona.
+- [Romantic getaways](https://gavamar.si/en/experiencias/escapadas-romanticas/): A seafront hotel, a sunset stroll and dinner with a view: a couples’ getaway 20 minutes from Barcelona.
+- [Esports a l’aire lliure](https://gavamar.si/ca/experiencias/deportes-al-aire-libre/): Tennis, pàdel, bici, patins, kitesurf, bodysurf o vela: Gavà Mar és per moure’s.
+- [Outdoor sports](https://gavamar.si/en/experiencias/deportes-al-aire-libre/): Tennis, padel, cycling, skating, kitesurfing, bodysurfing or sailing: Gavà Mar is made for getting active.
+- [Experiències destacades](https://gavamar.si/ca/experiencias/): Vuit maneres de viure Gavà Mar: un dia complet, taula davant del mar, terrasses, dunes, plans amb nens, escapades i esport.
+- [Featured experiences](https://gavamar.si/en/experiencias/): Eight ways to enjoy Gavà Mar: a full day, a table by the sea, terraces, dunes, outings with children, getaways and sport.

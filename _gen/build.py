@@ -111,6 +111,12 @@ def doc(path,title,desc,body,lang='es',extra_head='',index_kw=None,search=False)
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{can}"><meta property="og:image" content="{SITE}/img/platja-gava-1100.webp"><meta property="og:locale" content="{ {'es':'es_ES','ca':'ca_ES','en':'en_GB'}[lang] }">
 <meta name="theme-color" content="#065f5c"><link rel="icon" href="/img/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/estilo.css?v={ASSET_V}">{extra_head}</head>
 <body>{header(path,lang)}<main id="main">{body}</main>{footer(lang)}{s}<script src="/assets/guia.js?v={ASSET_V}" defer></script></body></html>'''
+    if lang!='es' and '_segtx' in globals():
+        _i=h.index('<main id="main">'); _j=h.index('</main>')
+        h=h[:_i]+_segtx(h[_i:_j],lang)+h[_j:]
+    if lang!='es' and '_lkall' in globals():
+        import re as _rr
+        h=_rr.sub(r'<a href="(/[^"]*)"(?! hreflang)',lambda m:'<a '+_lkall('href="'+m.group(1)+'"',lang),h)
     d=OUT+path; os.makedirs(d,exist_ok=True)
     open(d+'index.html','w').write(h)
 
@@ -417,6 +423,8 @@ exec(open(BASE+'/paginas4.py').read())
 exec(open(BASE+'/agenda.py').read())
 exec(open(BASE+'/experiencias.py').read())
 exec(open(BASE+'/i18n.py').read())
+exec(open(BASE+'/i18n_fichas.py').read())
+exec(open(BASE+'/i18n_rest.py').read())
 render_pages()
 for _b in BIZ: ficha(_b)
 HOME={
@@ -506,7 +514,7 @@ for _l,_hp in HOMES.items():
     _bp='/buscar/' if _l=='es' else _hp+'buscar/'
     _t={'es':('Buscar en Gavà Mar Sí','Buscar','Busca negocios, playas, transporte, salud y todo lo que hay en la guía.'),'ca':('Cerca a Gavà Mar Sí','Cercar','Cerca negocis, platges, transport, salut i tot el que hi ha a la guia.'),'en':('Search Gavà Mar Sí','Search','Find businesses, beaches, transport, health and everything in the guide.')}[_l]
     doc(_bp,_t[0],_t[2],f'''<section class="phead"><div class="w"><h1>{_t[0].replace('Gavà Mar Sí','<i>Gavà Mar Sí</i>')}</h1><p class="lead">{_t[2]}</p></div></section><div class="w page"><article class="prose" id="buscar" aria-live="polite"></article></div>''',lang=_l,extra_head='<meta name="robots" content="noindex,follow">')
-urls=list(dict.fromkeys(list(HOMES.values())+[p[0] for p in PAGES]+['/directorio/'+x['slug']+'/' for x in BIZ]))
+urls=list(dict.fromkeys(list(HOMES.values())+[p[0] for p in PAGES]+['/directorio/'+x['slug']+'/' for x in BIZ]+[f'/{l}/directorio/'+x['slug']+'/' for l in ('ca','en') for x in BIZ]))
 # lastmod real: se mantiene la fecha anterior si la página no ha cambiado; si cambia, la fecha de hoy (Madrid); los artículos, nunca antes de su fecha
 import datetime as _dt, re as _r2
 try:
