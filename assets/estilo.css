@@ -89,3 +89,20 @@ h2,h3{clear:both}
 @media(max-width:600px){.ev{grid-template-columns:1fr;gap:2px}}
 .posts .post{display:flex;flex-direction:column;padding:0;overflow:hidden}.posts .post img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}.posts .post .pb{padding:14px 18px 18px}.pdate{color:#777;font-size:14px;margin:0 0 10px}
 .pdate+.fig img{max-height:440px;width:100%;object-fit:cover}
+/* Fotos completas, sin recortes */
+.hero figure{min-height:0;height:auto;align-self:center}.hero figure img{position:static;display:block;width:100%;height:auto;object-fit:contain}
+@media(max-width:860px){.hero figure{min-height:0}}
+.card .ph{height:auto;aspect-ratio:3/2}.card .ph img{object-fit:contain;background:var(--sand)}
+.posts .post img{object-fit:contain;background:var(--sand)}
+.fig img,.pdate+.fig img{width:auto;max-width:100%;height:auto;max-height:640px;aspect-ratio:auto;object-fit:contain;margin:0 auto}
+.ph-img{max-height:none;object-fit:contain;height:auto}
+/* Ampliar fotos al pulsar */
+.zoomable{cursor:zoom-in}
+.lb{position:fixed;inset:0;background:rgba(10,25,28,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;padding:24px;cursor:zoom-out}
+.lb img{max-width:96vw;max-height:84vh;width:auto;height:auto;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.lb p{color:#fff;font-size:14px;margin:12px 0 0;text-align:center;max-width:800px}
+.lb button{position:absolute;top:14px;right:18px;background:none;border:0;color:#fff;font-size:34px;cursor:pointer;line-height:1}
+.phead.hi .w{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
+.phfig{margin:0}.phfig img{display:block;width:auto;max-width:100%;max-height:380px;height:auto;margin-left:auto;border-radius:20px;box-shadow:0 8px 28px rgba(0,0,0,.12)}
+.phfig figcaption{font-size:12px;color:#777;margin-top:6px;text-align:right}
+@media(max-width:860px){.phead.hi .w{grid-template-columns:1fr;gap:16px}.phfig img{margin:0 auto;max-height:300px}.phfig figcaption{text-align:center}}

@@ -88,11 +88,57 @@ def doc(path,title,desc,body,lang='es',extra_head='',index_kw=None,search=False)
 def page(path,label,title,h1,lead,prose,aside='',kw='',desc=None,crumb=None):
     INDEX.append({'u':path,'t':h1.replace('<i>','').replace('</i>',''),'d':lead[:110],'k':kw})
     PAGES.append((path,label,title,h1,lead,prose,aside,desc or lead,crumb))
+
+HEADIMG={'/visitar/':('como-llegar-paseo.webp','El paseo marítimo de Gavà Mar'),
+'/playas/':('pasarela-atardecer.webp','Pasarela de acceso a la playa al atardecer'),
+'/playas/platja-de-gava/':('blog-platja-gava-mar.webp','La Platja de Gavà, en Gavà Mar'),
+'/playas/platja-de-l-estany/':('murtra-pasarela.webp','Pasarela junto a l’Estany de la Murtra'),
+'/playas/platja-de-la-murtra/':('estany-murtra.webp','L’Estany de la Murtra, junto a la playa'),
+'/playas/platja-de-les-filipines/':('remolar-filipines.webp','Espacio natural del Remolar-Filipines'),
+'/playas/platja-de-castelldefels/':('paseo-limite-castelldefels.webp','El paseo en el límite con Castelldefels'),
+'/naturaleza/':('dunas-gava-mar.webp','Dunas protegidas en la playa de Gavà Mar'),
+'/comer-y-beber/':('comer-esparrec-gava.webp','Espárragos de Gavà en la Fira de l’Espàrrec'),
+'/dormir/':('dormir-avinguda-del-mar.webp','Plátanos de la avinguda del Mar, en Gavà Mar'),
+'/tiendas-y-servicios/':('mercat-gava.webp','Mercat Municipal de Gavà, en la plaça Major'),
+'/directorio/':('tiendas-fruteria-gava.webp','Frutería de barrio en Gavà'),
+'/profesionales/':('mercat-gava.webp','Mercat Municipal de Gavà'),
+'/agenda/':('la-vela-rosello.webp','La Vela, donde desembarcan los Reyes Magos el 5 de enero'),
+'/moverse/':('como-llegar-estacio-gava.webp','Estación de Rodalies de Gavà'),
+'/informacion-practica/':('como-llegar-estacio-gava.webp','Estación de Rodalies de Gavà'),
+'/salud/':('hospital-viladecans.webp','El nuevo Hospital de Viladecans, hospital de referencia de Gavà'),
+'/salud-y-bienestar/':('salud-cami-gava.webp','Camí de l’Arbre, un paseo entre pinos'),
+'/el-tiempo/':('platja-gava-1100.webp','Cielo y mar en la playa de Gavà'),
+'/vivir-en-gava-mar/':('pasarela-dunas.webp','Pasarela entre las dunas de Gavà Mar'),
+'/deportes/':('paseo-limite-castelldefels.webp','El paseo y el carril bici del litoral'),
+'/inmobiliarias/':('inmobiliarias-gava-mar.webp','Vista aérea de Gavà Mar y el delta'),
+'/ocio/':('murtra-pasarela.webp','Pasarela en la Murtra'),
+'/educacion/':('torre-lluch-museu-gava.webp','Museu de Gavà, en Can Lluch'),
+'/gava-mar-en-un-dia/':('pasarela-atardecer.webp','Atardecer en la playa de Gavà Mar'),
+'/historia/':('historia-mines-gava.webp','Parc Arqueològic Mines de Gavà'),
+'/historia/minas-de-variscita/':('historia-mines-gava.webp','Parc Arqueològic Mines de Gavà'),
+'/historia/gava-a-traves-de-los-siglos/':('torre-lluch-museu-gava.webp','Can Lluch, sede del Museu de Gavà'),
+'/historia/el-delta/':('remolar-filipines.webp','Cañizares del delta en el Remolar-Filipines'),
+'/historia/ciutat-de-repos-i-vacances/':('blog-platja-gava-mar.webp','La playa que soñó el GATCPAC'),
+'/historia/los-campings/':('dormir-avinguda-del-mar.webp','Arbolado de Gavà Mar, donde estuvieron los campings'),
+'/historia/las-urbanizaciones/':('inmobiliarias-gava-mar.webp','Vista aérea de Gavà Mar'),
+'/historia/el-restaurante-gavamar/':('blog-platja-gava-mar.webp','La playa de Gavà Mar'),
+'/historia/el-aeropuerto/':('inmobiliarias-gava-mar.webp','Gavà Mar y el delta del Llobregat desde el aire'),
+'/historia/paseo-maritimo-y-dunas/':('pasarela-dunas.webp','Pasarela entre las dunas del paseo marítimo'),
+'/historia/estany-de-la-murtra/':('estany-murtra.webp','L’Estany de la Murtra'),
+'/historia/el-barrio-de-hoy/':('como-llegar-paseo.webp','El paseo de Gavà Mar hoy'),
+'/blog/':('blog-platja-gava-mar.webp','La playa de Gavà Mar'),
+'/normas/':('dunas-gava-mar.webp','Dunas protegidas con cuerda en la playa'),
+'/creditos-de-las-fotos/':('pasarela-dunas.webp','Pasarela entre las dunas de Gavà Mar')}
+def head_img(path):
+    if path.startswith('/blog/') and path!='/blog/': return None
+    return HEADIMG.get(path,('platja-gava-1100.webp','La playa de Gavà'))
 PAGES=[]
 def render_pages():
     for path,label,title,h1,lead,prose,aside,desc,crumb in PAGES:
         cr=f'<div class="crumbs"><a href="/">Inicio</a> › {crumb or h1.replace("<i>","").replace("</i>","")}</div>'
-        body=f'''<section class="phead"><div class="w">{cr}<span class="label">{label}</span><h1>{h1}</h1><p class="lead">{lead}</p></div></section>
+        hi=head_img(path)
+        fig=f'<figure class="phfig"><img src="/img/{hi[0]}" alt="{html.escape(hi[1])}" fetchpriority="high"><figcaption>{html.escape(hi[1])}</figcaption></figure>' if hi else ''
+        body=f'''<section class="phead{' hi' if hi else ''}"><div class="w"><div class="phtx">{cr}<span class="label">{label}</span><h1>{h1}</h1><p class="lead">{lead}</p></div>{fig}</div></section>
 <div class="w page"><article class="prose">{prose}</article><aside class="aside">{aside}{ASIDE_STD}</aside></div>'''
         doc(path,title,desc,body)
 
@@ -301,7 +347,7 @@ LEG+'<p>Esta web no tiene registro de usuarios. Los formularios abren tu program
 page('/politica-de-cookies/','Legal','Política de cookies | Gavà Mar Sí','Política de <i>cookies</i>','Qué cookies usa esta web.',
 '<p>Esta web no instala cookies propias ni de analítica o publicidad. La previsión del tiempo se carga desde Open-Meteo sin cookies. Si en el futuro añadimos analítica, te pediremos el consentimiento antes de activarla.</p>',kw='cookies')
 page('/creditos-de-las-fotos/','Legal','Créditos de las fotos | Gavà Mar Sí','Créditos de las <i>fotos</i>','Autoría y licencia de las imágenes de la guía.',
-'<table class="tbl"><tr><th>Imagen</th><th>Autoría y licencia</th></tr><tr><td>Playa de Gavà</td><td>Cilindr0 (2012), CC BY-SA 3.0, vía Wikimedia Commons. Imagen redimensionada.</td></tr><tr><td>La Vela, avenida del Mar</td><td>Grey Geezer (2017), CC BY-SA 4.0, vía Wikimedia Commons. Recortada.</td></tr><tr><td>Pasarela en la Murtra</td><td>Pere López Brosa (pere prlpz), CC BY-SA 3.0, vía Wikimedia Commons. Recortada.</td></tr><tr><td>Espai natural del Remolar-Filipines</td><td>Jorge Franganillo, CC BY 3.0, vía Wikimedia Commons (Panoramio). Recortada.</td></tr><tr><td>Castell d’Eramprunyà</td><td>Pere López Brosa, CC BY-SA 4.0, vía Wikimedia Commons. Recortada.</td></tr><tr><td>Can Lluch, Museu de Gavà</td><td>Enric, CC BY-SA 3.0, vía Wikimedia Commons. Recortada.</td></tr><tr><td>Venus de Gavà</td><td>Enfo, CC BY-SA 4.0, vía Wikimedia Commons. Recortada.</td></tr><tr><td>Paseo en el límite con Castelldefels</td><td>Grey Geezer (2017), CC BY-SA 4.0, vía Wikimedia Commons. Recortada.</td></tr><tr><td>Estany de la Murtra</td><td>Pere López Brosa (pere prlpz), CC BY-SA 3.0, vía Wikimedia Commons. Recortada.</td></tr><tr><td>Objectiu: Neolític, Mines de Gavà</td><td>Leeris-AaG, CC BY-SA 4.0, vía Wikimedia Commons. Recortada.</td></tr><tr><td>Paseo marítimo, final en Gavà</td><td>Grey Geezer (2017), CC BY-SA 4.0, vía Wikimedia Commons. Recortada.</td></tr><tr><td>Vista aérea de Gavà Mar</td><td>Pere López Brosa, CC BY-SA 4.0, vía Wikimedia Commons. Recortada y con contraste ajustado.</td></tr><tr><td>Platja de Gavà Mar</td><td>Mcuesta, dominio público, vía Wikimedia Commons.</td></tr><tr><td>Fira de l’Espàrrec de Gavà</td><td>Alex Castella (2005), CC BY 2.0, vía Wikimedia Commons. Recortada.</td></tr><tr><td>Frutería en Gavà</td><td>Zarateman, CC0, vía Wikimedia Commons. Recortada.</td></tr><tr><td>Estació de Gavà</td><td>Pere López Brosa (pere prlpz), CC BY-SA 3.0, vía Wikimedia Commons. Recortada.</td></tr><tr><td>Plátanos de la avinguda del Mar</td><td>Pere López Brosa (pere prlpz), CC BY-SA 3.0, vía Wikimedia Commons. Recortada.</td></tr><tr><td>Camí de l’Arbre, rerapineda de Gavà</td><td>Pere López Brosa (pere prlpz), CC BY-SA 3.0, vía Wikimedia Commons. Recortada.</td></tr></table><p>¿Tienes fotos de Gavà Mar y quieres cederlas? <a href="/colabora/">Escríbenos</a>.</p>',kw='fotos creditos imagenes')
+'<table class="tbl"><tr><th>Imagen</th><th>Autoría y licencia</th></tr><tr><td>Nuevo Hospital de Viladecans</td><td>Generalitat de Catalunya (2024), atribución, vía Wikimedia Commons. Redimensionada.</td></tr><tr><td>Mercat Municipal de Gavà, plaça Major</td><td>Enric (2015, Wiki Loves Monuments), CC BY-SA 3.0, vía Wikimedia Commons. Redimensionada.</td></tr><tr><td>Playa de Gavà</td><td>Cilindr0 (2012), CC BY-SA 3.0, vía Wikimedia Commons. Imagen redimensionada.</td></tr><tr><td>La Vela, avenida del Mar</td><td>Grey Geezer (2017), CC BY-SA 4.0, vía Wikimedia Commons. Recortada.</td></tr><tr><td>Pasarela en la Murtra</td><td>Pere López Brosa (pere prlpz), CC BY-SA 3.0, vía Wikimedia Commons. Recortada.</td></tr><tr><td>Espai natural del Remolar-Filipines</td><td>Jorge Franganillo, CC BY 3.0, vía Wikimedia Commons (Panoramio). Recortada.</td></tr><tr><td>Castell d’Eramprunyà</td><td>Pere López Brosa, CC BY-SA 4.0, vía Wikimedia Commons. Recortada.</td></tr><tr><td>Can Lluch, Museu de Gavà</td><td>Enric, CC BY-SA 3.0, vía Wikimedia Commons. Recortada.</td></tr><tr><td>Venus de Gavà</td><td>Enfo, CC BY-SA 4.0, vía Wikimedia Commons. Recortada.</td></tr><tr><td>Paseo en el límite con Castelldefels</td><td>Grey Geezer (2017), CC BY-SA 4.0, vía Wikimedia Commons. Recortada.</td></tr><tr><td>Estany de la Murtra</td><td>Pere López Brosa (pere prlpz), CC BY-SA 3.0, vía Wikimedia Commons. Recortada.</td></tr><tr><td>Objectiu: Neolític, Mines de Gavà</td><td>Leeris-AaG, CC BY-SA 4.0, vía Wikimedia Commons. Recortada.</td></tr><tr><td>Paseo marítimo, final en Gavà</td><td>Grey Geezer (2017), CC BY-SA 4.0, vía Wikimedia Commons. Recortada.</td></tr><tr><td>Vista aérea de Gavà Mar</td><td>Pere López Brosa, CC BY-SA 4.0, vía Wikimedia Commons. Recortada y con contraste ajustado.</td></tr><tr><td>Platja de Gavà Mar</td><td>Mcuesta, dominio público, vía Wikimedia Commons.</td></tr><tr><td>Fira de l’Espàrrec de Gavà</td><td>Alex Castella (2005), CC BY 2.0, vía Wikimedia Commons. Recortada.</td></tr><tr><td>Frutería en Gavà</td><td>Zarateman, CC0, vía Wikimedia Commons. Recortada.</td></tr><tr><td>Estació de Gavà</td><td>Pere López Brosa (pere prlpz), CC BY-SA 3.0, vía Wikimedia Commons. Recortada.</td></tr><tr><td>Plátanos de la avinguda del Mar</td><td>Pere López Brosa (pere prlpz), CC BY-SA 3.0, vía Wikimedia Commons. Recortada.</td></tr><tr><td>Camí de l’Arbre, rerapineda de Gavà</td><td>Pere López Brosa (pere prlpz), CC BY-SA 3.0, vía Wikimedia Commons. Recortada.</td></tr></table><p>¿Tienes fotos de Gavà Mar y quieres cederlas? <a href="/colabora/">Escríbenos</a>.</p>',kw='fotos creditos imagenes')
 exec(open(BASE+'/negocios.py').read())
 exec(open(BASE+'/paginas2.py').read())
 exec(open(BASE+'/paginas3.py').read())

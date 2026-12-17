@@ -35,3 +35,23 @@ fetch('https://marine-api.open-meteo.com/v1/marine?latitude=41.262&longitude=2.0
  document.getElementById('mar').innerHTML='<div class="now">Agua<b>'+Math.round(c.sea_surface_temperature)+'°</b>temperatura del mar</div><div>Olas<b>'+c.wave_height.toFixed(1)+' m</b>ahora</div><div>Periodo<b>'+Math.round(c.wave_period)+' s</b></div><div>Mañana<b>'+m.daily.wave_height_max[1].toFixed(1)+' m</b>olas máx.</div><div>Pasado<b>'+m.daily.wave_height_max[2].toFixed(1)+' m</b>olas máx.</div>';
 }).catch(function(){document.getElementById('mar').innerHTML='<p>No se ha podido cargar el estado del mar.</p>'});
 })();
+
+/* Ampliar fotos al pulsarlas (fuera de las tarjetas, que ya enlazan a su sección) */
+(function(){
+  function open(img){
+    var cap=img.closest('figure')&&img.closest('figure').querySelector('figcaption');
+    var d=document.createElement('div');d.className='lb';d.setAttribute('role','dialog');d.setAttribute('aria-label','Foto ampliada');
+    d.innerHTML='<button aria-label="Cerrar">×</button>';
+    var big=document.createElement('img');big.src=img.currentSrc||img.src;big.alt=img.alt;d.appendChild(big);
+    if(cap||img.alt){var p=document.createElement('p');p.textContent=(cap?cap.textContent:img.alt).replace(/^✦\s*/,'');d.appendChild(p)}
+    function close(){d.remove();document.removeEventListener('keydown',esc)}
+    function esc(e){if(e.key==='Escape')close()}
+    d.addEventListener('click',close);document.addEventListener('keydown',esc);document.body.appendChild(d);
+  }
+  document.querySelectorAll('main img, .prose img, .hero figure img, .ph-img, .phfig img').forEach(function(img){
+    if(img.closest('a')||img.closest('header')||img.closest('.lb'))return;
+    img.classList.add('zoomable');img.tabIndex=0;
+    img.addEventListener('click',function(){open(img)});
+    img.addEventListener('keydown',function(e){if(e.key==='Enter')open(img)});
+  });
+})();
