@@ -105,7 +105,7 @@ def doc(path,title,desc,body,lang='es',extra_head='',index_kw=None,search=False)
     can=SITE+path
     _alt=HOMES if path in HOMES.values() else (ALT.get(path) if 'ALT' in globals() else None)
     alts=(''.join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{u}">' for l,u in _alt.items())+f'<link rel="alternate" hreflang="x-default" href="{SITE}{_alt["es"]}">') if _alt else ''
-    s='<script>window.GM_INDEX='+json.dumps(INDEX,ensure_ascii=False)+'</script>' if search else ''
+    s=''
     h=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}"><link rel="canonical" href="{can}">{alts}
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{can}"><meta property="og:image" content="{SITE}/img/platja-gava-1100.webp"><meta property="og:locale" content="{ {'es':'es_ES','ca':'ca_ES','en':'en_GB'}[lang] }">
@@ -234,13 +234,15 @@ f'''<figure class="fig"><img src="/img/blog-platja-gava-mar.webp" alt="La playa 
 src(('Parc Arqueològic Mines de Gavà (Agenda Cultura)','https://agenda.cultura.gencat.cat/ca/activitat.html/20240522037/parc-arqueologic-mines-de-gava'),('Museu de Gavà (Visitmuseum)','https://visitmuseum.gencat.cat/en/museum/museu-de-gava'),('Playas de Gavà (AMB)',AMB),('Parc de les Dunes (Turisme Baix Llobregat)','https://turisme.elbaixllobregat.cat/en/park-garden/parc-de-les-dunes'),('Ajuntament de Gavà',AJ)),
 kw='ver visitar paseo maritimo pinar dunas murtra minas variscita museo turismo')
 
-page('/gava-mar-en-un-dia/','Plan','Gavà Mar en un día: ruta para aprovechar la visita | Gavà Mar Sí','Gavà Mar <i>en un día</i>',
+page('/gava-mar-en-un-dia/','Plan','Gavà Mar en un día: ruta práctica con distancias y transporte | Gavà Mar Sí','Gavà Mar <i>en un día</i>',
 'Una propuesta sencilla, sin coche si quieres, para conocer la playa, el pinar y el patrimonio de Gavà en una sola jornada.',
-'''<ol class="steps">
+'''<p class="note">¿Prefieres un plan con horarios y sitios recomendados? Lee <a href="/experiencias/un-dia-en-gava-mar/">Un día perfecto en Gavà Mar</a>.</p>
+<ol class="steps">
 <li><b>Mañana · Paseo y desayuno frente al mar.</b><p>Empieza en la avenida Europa y baja al Passeig Marítim. Camina hacia el norte entre pinos y dunas hasta l’Estany de la Murtra.</p></li>
 <li><b>Mediodía · Baño y arroz.</b><p>En temporada, playa con socorrismo y servicios. Para comer, un arroz o pescado en alguno de los restaurantes del frente marítimo. En fin de semana, reserva.</p></li>
 <li><b>Tarde · La prehistoria en Gavà.</b><p>Sube al centro (bus GA2 o 10 minutos en coche) para visitar el Parc Arqueològic Mines de Gavà. Comprueba antes horarios y visitas guiadas.</p></li>
 <li><b>Atardecer · Vuelta al mar.</b><p>Termina en el paseo, con la luz baja sobre el pinar. Si vas en bici, el carril del litoral te lleva hasta Castelldefels.</p></li></ol>
+<h2>Distancias y transporte</h2><table><tr><th>Tramo</th><th>Distancia o tiempo</th><th>Cómo</th></tr><tr><td>Avenida del Mar → Estany de la Murtra</td><td>Unos 2 km</td><td>A pie, por el paseo y las pasarelas</td></tr><tr><td>Paseo marítimo completo</td><td>Unos 4 km, llano</td><td>A pie o en bici</td></tr><tr><td>Gavà Mar → Parc Arqueològic Mines de Gavà</td><td>Unos 10 minutos</td><td>En coche, o bus urbano GA2</td></tr><tr><td>Gavà Mar → Castelldefels</td><td>Unos 20 minutos</td><td>En bici, por el carril del litoral</td></tr><tr><td>Barcelona (plaça Catalunya) → Gavà Mar</td><td>Unos 40 minutos</td><td>Bus L95</td></tr><tr><td>Aeropuerto T1 → Gavà Mar</td><td>Unos 10 minutos en coche</td><td>Taxi o coche por la C-31, o bus L77</td></tr></table><p>Horarios de bus y aparcamientos en <a href="/moverse/">Transporte</a>.</p>
 <div class="note">Con lluvia: cambia la playa por el Parc Arqueològic y el centro de Gavà, y deja el paseo para un rato de claro.</div>''',
 kw='un dia ruta itinerario plan visita')
 
@@ -342,7 +344,8 @@ kw='moverse llegar bus autobus l94 l95 ga2 tren rodalies r2 coche aparcar parkin
 # ---------- VIVIR
 page('/vivir-en-gava-mar/','Vivir aquí','Vivir en Gavà Mar: trámites, escuelas, vivienda y servicios | Gavà Mar Sí','Vivir en <i>Gavà Mar</i>',
 'Lo práctico para quien vive en el barrio: trámites municipales, escuelas, vivienda, residuos y deporte.',
-f'''<h2>Trámites</h2><p>El padrón, los certificados y la mayoría de gestiones se hacen en la Oficina d’Atenció Ciutadana o en la sede electrónica del Ajuntament.</p><div class="tagrow"><a href="{AJ}" rel="noopener">Ajuntament de Gavà ↗</a><a href="https://eseu.gava.cat/" rel="noopener">Sede electrónica ↗</a></div>
+f'''<p class="note">¿Quieres saber cómo es el día a día en el barrio? Lee <a href="/experiencias/vivir-en-gava-mar/">Cómo es vivir en Gavà Mar</a>.</p>
+<h2>Trámites</h2><p>El padrón, los certificados y la mayoría de gestiones se hacen en la Oficina d’Atenció Ciutadana o en la sede electrónica del Ajuntament.</p><div class="tagrow"><a href="{AJ}" rel="noopener">Ajuntament de Gavà ↗</a><a href="https://eseu.gava.cat/" rel="noopener">Sede electrónica ↗</a></div>
 <h2>Educación</h2><p>En el barrio está el Institut Escola Gavà Mar, centro público de infantil, primaria y secundaria (calles Tellinaires y Palafrugell). La preinscripción escolar se hace cada primavera a través del Departament d’Educació.</p>
 <h2>Vivienda</h2><p>Para ayudas, bolsa de alquiler y vivienda protegida, consulta los servicios municipales de vivienda.</p><a href="https://www.gavahabitatge.cat/" rel="noopener">Gavà Habitatge ↗</a>
 <h2>Residuos y limpieza</h2><p>Horarios de recogida, recogida de muebles y deixalleria: en la web municipal.</p>
@@ -461,7 +464,7 @@ HOME['en']=dict(HOME['es'],title='Gavà Mar Sí – The local guide to Gavà Mar
  j=[('List your business','Free listing.','/anade-tu-negocio/',0),('Send an event','Festivals and activities.','/colabora/#evento',0),('Fix a listing','Tell us what changed.','/tu-opinion/',0),('Contribute','Photos and texts.','/colabora/',1)],
  ofT='Official information',ofP='Gavà Mar Sí is an independent community website. Always check official sources.',cap='Gavà beach')
 XPH={'es':('Experiencias destacadas','Ocho maneras de vivir Gavà Mar.','Todas las experiencias →'),'ca':('Experiències destacades','Vuit maneres de viure Gavà Mar.','Totes les experiències →'),'en':('Featured experiences','Eight ways to enjoy Gavà Mar.','All experiences →')}
-XPT={'ca':['Un dia a Gavà Mar','Restaurants davant del mar','Les millors terrasses','Viure a Gavà Mar','Passejades entre dunes','Gavà Mar amb nens','Escapades romàntiques','Esports a l’aire lliure'],
+XPT={'ca':['Un dia perfecte a Gavà Mar','Restaurants davant del mar','Les millors terrasses','Com és viure a Gavà Mar','Passejades entre dunes','Gavà Mar amb nens','Escapades romàntiques','Esports a l’aire lliure'],
 'en':['A day in Gavà Mar','Seafront restaurants','The best terraces','Living in Gavà Mar','Walks among the dunes','Gavà Mar with kids','Romantic getaways','Outdoor sports']}
 def xpc(lang):
     out=''
@@ -501,8 +504,37 @@ os.makedirs(OUT+'/404tmp',exist_ok=True)
 doc('/404tmp/','Página no encontrada | Gavà Mar Sí','No encontramos esta página.','<section class="phead"><div class="w"><span class="label">Error 404</span><h1>Esta página se ha ido <i>a la playa.</i></h1><p class="lead">No la encontramos. Prueba desde la portada o el buscador.</p><a class="btn" href="/">Ir a la portada</a></div></section>')
 shutil.move(OUT+'/404tmp/index.html',OUT+'/404.html'); os.rmdir(OUT+'/404tmp')
 open(OUT+'/img/favicon.svg','w').write(LOGO.replace('width="44" height="44" ','').replace(' aria-hidden="true"',' xmlns="http://www.w3.org/2000/svg"'))
-_IDX=[dict(e,l='es') if e['u'] in (TPATHS if 'TPATHS' in globals() else []) else e for e in INDEX_HOME]+(TINDEX if 'TINDEX' in globals() else [])
-open(OUT+'/assets/indice.json','w').write(json.dumps(_IDX,ensure_ascii=False,separators=(',',':')))
+# ---- Índices de búsqueda: uno por idioma, con accesos directos por intención
+INTENTS=[
+ ('parking aparcamiento aparcamientos aparcar aparcament aparcaments car park carpark zona azul','/moverse/#coche',{'es':('Aparcar en Gavà Mar','Aparcamientos gratuitos y de pago, zona azul y consejos para el verano.'),'ca':('Aparcar a Gavà Mar','Aparcaments gratuïts i de pagament, zona blava i consells per a l’estiu.'),'en':('Parking in Gavà Mar','Free and paid car parks, blue zones and summer tips.')}),
+ ('playa playas platja platges beach beaches','/playas/',{'es':('Las playas de Gavà Mar','Las cinco playas, con servicios, accesos y aparcamiento.'),'ca':('Les platges de Gavà Mar','Les cinc platges, amb serveis, accessos i aparcament.'),'en':('The beaches of Gavà Mar','All five beaches, with facilities, access and parking.')}),
+ ('farmacia farmacias guardia farmacies farmacia pharmacy pharmacies chemist','/salud/#guardia-hoy',{'es':('Farmacia de guardia','La farmacia de guardia de hoy y las farmacias abiertas.'),'ca':('Farmàcia de guàrdia','La farmàcia de guàrdia d’avui i les farmàcies obertes.'),'en':('Pharmacy on duty','Today’s pharmacy on duty and open pharmacies.')}),
+ ('hospital urgencias urgencies emergencia emergency emergencies cap medico doctor salud salut health','/salud/',{'es':('Salud y farmacias','Urgencias, hospital, CAP y farmacias.'),'ca':('Salut i farmàcies','Urgències, hospital, CAP i farmàcies.'),'en':('Health and pharmacies','Emergencies, hospital, health centre and pharmacies.')}),
+ ('bus autobus autobuses autobusos transporte transport movilidad mobilitat tren train taxi aeropuerto aeroport airport l77 l94 l95 l99 ga2','/moverse/',{'es':('Transporte y movilidad','Autobuses, paradas, tren, aeropuerto, taxi y aparcamientos.'),'ca':('Transport i mobilitat','Autobusos, parades, tren, aeroport, taxi i aparcaments.'),'en':('Getting around','Buses, stops, train, airport, taxi and parking.')}),
+ ('restaurante restaurantes restaurant restaurants comer menjar eat food paella arroz arros','/comer-y-beber/',{'es':('Comer y beber','Restaurantes, chiringuitos y cafés de Gavà Mar.'),'ca':('Menjar i beure','Restaurants, xiringuitos i cafès de Gavà Mar.'),'en':('Food & drink','Restaurants, beach bars and cafés in Gavà Mar.')}),
+ ('hotel hoteles hotels dormir alojamiento allotjament accommodation stay','/dormir/',{'es':('Dónde dormir','Hoteles y apartamentos junto al mar.'),'ca':('On dormir','Hotels i apartaments vora el mar.'),'en':('Where to stay','Hotels and apartments by the sea.')}),
+ ('apartamento apartamentos apartament apartaments apartment apartments hut','/dormir/#apartamentos',{'es':('Apartamentos turísticos','Qué comprobar antes de alquilar y alojamientos del directorio.'),'ca':('Apartaments turístics','Què cal comprovar abans de llogar i allotjaments del directori.'),'en':('Holiday apartments','What to check before renting, and listings.')}),
+ ('inmobiliaria inmobiliarias immobiliaria immobiliaries estate agent agents vivienda habitatge housing piso pisos','/inmobiliarias/',{'es':('Inmobiliarias','Agencias para comprar, vender o alquilar en Gavà Mar.'),'ca':('Immobiliàries','Agències per comprar, vendre o llogar a Gavà Mar.'),'en':('Estate agents','Agencies to buy, sell or rent in Gavà Mar.')}),
+ ('perro perros gos gossos dog dogs','/blog/playa-para-perros-gava/',{'es':('Playa para perros','Dónde está, horario y normas.'),'ca':('Platja per a gossos','On és, horari i normes.'),'en':('Dog beach','Where it is, hours and rules.')}),
+ ('tiempo temps weather meteo forecast','/el-tiempo/',{'es':('El tiempo','Previsión, estado del mar y temperatura del agua.'),'ca':('El temps','Previsió, estat del mar i temperatura de l’aigua.'),'en':('Weather','Forecast, sea conditions and water temperature.')}),
+ ('agenda eventos events actes fiestas festes navidad nadal christmas reyes reis kings','/agenda/',{'es':('Agenda','Navidad, Reyes y fiestas del año.'),'ca':('Agenda','Nadal, Reis i festes de l’any.'),'en':('What’s on','Christmas, Three Kings and annual festivals.')}),
+ ('historia historia history','/historia/',{'es':('Historia de Gavà Mar','Once capítulos y una cronología.'),'ca':('Història de Gavà Mar','Onze capítols i una cronologia.'),'en':('History of Gavà Mar','Eleven chapters and a timeline.')}),
+ ('ninos nino nens nen kids children family familia','/experiencias/gava-mar-con-ninos/',{'es':('Gavà Mar con niños','Planes para ir con niños.'),'ca':('Gavà Mar amb nens','Plans per anar-hi amb nens.'),'en':('Gavà Mar with children','Ideas for going with children.')}),
+]
+_IDXL={'es':[dict(e,l='es') for e in INDEX_HOME],'ca':[],'en':[]}
+_KW={e['u']:e.get('k','') for e in INDEX_HOME}
+for e in (TINDEX if 'TINDEX' in globals() else []):
+    es_u=e['u'][3:]
+    _IDXL[e['l']].append(dict(e,k=(e.get('k','')+' '+_KW.get(es_u,'')).strip()))
+for keys,u,tx in INTENTS:
+    for lg in ('es','ca','en'):
+        t,d=tx[lg]; _IDXL[lg].insert(0,{'u':(u if lg=='es' else '/'+lg+u),'t':t,'d':d,'k':'','q':keys,'l':lg})
+for lg,v in _IDXL.items():
+    seen=set(); out=[]
+    for e in v:
+        if e['u'] in seen: continue
+        seen.add(e['u']); out.append(e)
+    open(OUT+f'/assets/indice-{lg}.json','w').write(json.dumps(out,ensure_ascii=False,separators=(',',':')))
 for _l,_hp in HOMES.items():
     _bp='/buscar/' if _l=='es' else _hp+'buscar/'
     _t={'es':('Buscar en Gavà Mar Sí','Buscar','Busca negocios, playas, transporte, salud y todo lo que hay en la guía.'),'ca':('Cerca a Gavà Mar Sí','Cercar','Cerca negocis, platges, transport, salut i tot el que hi ha a la guia.'),'en':('Search Gavà Mar Sí','Search','Find businesses, beaches, transport, health and everything in the guide.')}[_l]
@@ -527,7 +559,7 @@ def _lastmod(u):
 open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{u}</loc><lastmod>{_lastmod(u)}</lastmod></url>' for u in urls)+'</urlset>\n')
 open(OUT+'/robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
 open(OUT+'/llms.txt','w').write('# Gavà Mar Sí\n> Guía ciudadana e independiente de Gavà Mar, el barrio marítimo de Gavà (Barcelona).\n\n'+''.join(f'- [{p[3].replace("<i>","").replace("</i>","")}]({SITE}{p[0]}): {p[4]}\n' for p in PAGES))
-open(OUT+'/.htaccess','w').write(''.join(f'Redirect 301 /directorio/{a}/ /directorio/{z}/\n' for a,z in REDIR.items() if z in {b['slug'] for b in BIZ})+'ErrorDocument 404 /404.html\nDirectoryIndex index.html\nOptions -Indexes\n<IfModule mod_rewrite.c>\nRewriteEngine On\nRewriteRule ^_gen(/|$) - [R=404,L]\nRewriteCond %{HTTPS} off\nRewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]\nRewriteCond %{HTTP_HOST} ^www\\.(.+)$ [NC]\nRewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]\n</IfModule>\n<IfModule mod_expires.c>\nExpiresActive On\nExpiresByType image/webp "access plus 1 year"\nExpiresByType text/css "access plus 1 month"\nExpiresByType application/javascript "access plus 1 month"\n</IfModule>\n')
+open(OUT+'/.htaccess','w').write(''.join(f'Redirect 301 /directorio/{a}/ /directorio/{z}/\n' for a,z in REDIR.items() if z in {b['slug'] for b in BIZ})+'ErrorDocument 404 /404.html\nDirectoryIndex index.html\nOptions -Indexes\n<IfModule mod_rewrite.c>\nRewriteEngine On\nRewriteRule ^_gen(/|$) - [R=404,L]\nRewriteCond %{HTTPS} off\nRewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]\nRewriteCond %{HTTP_HOST} ^www\\.(.+)$ [NC]\nRewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]\n</IfModule>\n<IfModule mod_expires.c>\nExpiresActive On\nExpiresByType image/webp "access plus 1 year"\nExpiresByType text/css "access plus 1 month"\nExpiresByType application/javascript "access plus 1 month"\nExpiresByType application/json "access plus 1 week"\n</IfModule>\n')
 print(len(urls),'páginas')
 
 # ---- Copiar el resultado a la raíz del repo, sin tocar .git, _gen ni README.md

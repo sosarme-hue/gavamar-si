@@ -27,13 +27,13 @@ var stem=function(x){return x.replace(/(es|s)$/,'')};
 function gmSearch(IDX,q,lim){var k=norm(q.trim());if(!k)return [];
   var w=k.split(/\s+/).filter(function(x){return x.length>1&&STOP.indexOf(x)<0});if(!w.length)w=[k];
   var alts=w.map(function(x){var st=stem(x),a=[x,st];SYN.forEach(function(g){if(g.some(function(y){return y==x||stem(y)==st}))a=a.concat(g)});return a});
-  return IDX.map(function(p){var h=norm(p.t+' '+p.d+' '+p.k),t=norm(p.t),sc=0;
+  var raw=k.split(/\s+/);return IDX.map(function(p){if(p.q){var qq=' '+p.q+' ',hitq=raw.some(function(x){return qq.indexOf(' '+x+' ')>-1||qq.indexOf(' '+stem(x)+' ')>-1});return hitq?{p:p,s:100}:null}var h=norm(p.t+' '+p.d+' '+p.k),t=norm(p.t),sc=0;
     for(var i=0;i<alts.length;i++){var hit=0;for(var j=0;j<alts[i].length;j++){var y=alts[i][j];if(t.indexOf(y)>-1){hit=Math.max(hit,4)}else if(h.indexOf(y)>-1){hit=Math.max(hit,1)}}if(!hit)return null;sc+=hit}
-    if(p.u.indexOf('/directorio/')!==0)sc+=2;if(p.l&&p.l===L0)sc+=3;else if(p.l&&p.l!==L0)sc-=6;return {p:p,s:sc}}).filter(Boolean).sort(function(a,b){return b.s-a.s}).slice(0,lim||12).map(function(x){return x.p})}
+    if(p.u.indexOf('/directorio/')<0)sc+=2;return {p:p,s:sc}}).filter(Boolean).sort(function(a,b){return b.s-a.s}).slice(0,lim||12).map(function(x){return x.p})}
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 function item(p){return '<a href="'+p.u+'"><b>'+esc(p.t)+'</b><small>'+esc(p.d)+'</small></a>'}
 function none(q){return '<a href="https://www.google.com/maps/search/'+encodeURIComponent(q+' Gavà Mar')+'" rel="noopener">'+MSG[1]+esc(q)+MSG[2]+'</a>'}
-var SP=L0==='es'?'/buscar/':'/'+L0+'/buscar/';var IDXP=null;function idx(cb){if(window.GM_INDEX)return cb(window.GM_INDEX);if(!IDXP)IDXP=fetch('/assets/indice.json?v='+(document.querySelector('link[href*="estilo.css"]').href.split('v=')[1]||'')).then(function(r){return r.json()});IDXP.then(cb)}
+var SP=L0==='es'?'/buscar/':'/'+L0+'/buscar/';var IDXP=null;function idx(cb){if(!IDXP)IDXP=fetch('/assets/indice-'+L0+'.json?v='+(document.querySelector('link[href*="estilo.css"]').href.split('v=')[1]||'')).then(function(r){return r.json()});IDXP.then(cb)}
 function bind(f,r,lim){if(!f||!r)return;var q=f.querySelector('input');
   var go=function(){var v=q.value.trim();if(!v){r.classList.remove('show');return}idx(function(I){var out=gmSearch(I,v,lim);r.innerHTML=(out.length?out.map(item).join('')+(out.length>=lim?'<a class="all" href="'+SP+'?q='+encodeURIComponent(v)+'"><b>'+MSG[3]+'</b></a>':''):none(v));r.classList.add('show')})};
   q.addEventListener('input',go);q.addEventListener('focus',function(){idx(function(){})});

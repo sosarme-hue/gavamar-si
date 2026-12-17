@@ -6,9 +6,10 @@ def _biz(*titles):
             if b['title']==t: out.append(b); break
     return fichas_cards(out) if out else ''
 XP=[
-('un-dia-en-gava-mar','Un día en Gavà Mar','pasarela-atardecer.webp','Atardecer en la pasarela de la playa',
+('un-dia-en-gava-mar','Un día perfecto en Gavà Mar','pasarela-atardecer.webp','Atardecer en la pasarela de la playa',
  'Playa, pinar, arroz frente al mar y atardecer: la jornada perfecta en el barrio, paso a paso.',
- '''<ol class="steps">
+ '''<p class="note">¿Buscas una ruta práctica con distancias y transporte? Mira <a href="/gava-mar-en-un-dia/">Gavà Mar en un día</a>.</p>
+<ol class="steps">
 <li><b>9:00 · Desayuno en la avenida del Mar.</b><p>Empieza con un café en las terrazas del final de la avenida del Mar, junto a la escultura de «La Vela». Es el punto de encuentro del barrio y donde para el bus.</p></li>
 <li><b>10:00 · Paseo entre dunas.</b><p>Baja al paseo marítimo y camina hacia el norte, entre el pinar y las dunas protegidas, hasta l’Estany de la Murtra. Son unos 2 km por pasarelas de madera.</p></li>
 <li><b>11:30 · Playa.</b><p>En temporada hay socorrismo, duchas y zonas de baño señalizadas. Fuera de temporada, la playa es casi tuya: ideal para caminar por la orilla.</p></li>
@@ -30,9 +31,10 @@ XP=[
 <h2>Sobre la arena</h2><p>Los chiringuitos (guinguetas) abren de primavera a otoño. Horarios variables según el tiempo: si el día es dudoso, llama antes.</p>
 <h2>Para desayunar o merendar</h2><p>Las cafeterías de la avenida del Mar tienen terraza al sol todo el año.</p>''',
  ('Torreon Restaurant','Mar de Pins','Catalina Gavà Mar','Kauai Gavà Mar','Babaua Chiringuito','Guingueta Paripé','Bar de platja Iguana','Guingueta Noraii','Kai Gavà Mar')),
-('vivir-en-gava-mar','Vivir en Gavà Mar','inmobiliarias-primera-linea.webp','Viviendas junto a la playa de Gavà Mar',
+('vivir-en-gava-mar','Cómo es vivir en Gavà Mar','inmobiliarias-primera-linea.webp','Viviendas junto a la playa de Gavà Mar',
  'Casas entre pinos, playa a la puerta y Barcelona a 30 minutos. Cómo es el día a día en el barrio.',
- '''<p>Gavà Mar es un barrio residencial de casas unifamiliares y bloques bajos entre el pinar y la playa. Es tranquilo casi todo el año y se anima mucho en verano.</p>
+ '''<p class="note">Para trámites, escuelas, vivienda y servicios municipales, mira <a href="/vivir-en-gava-mar/">Vivir aquí</a>.</p>
+<p>Gavà Mar es un barrio residencial de casas unifamiliares y bloques bajos entre el pinar y la playa. Es tranquilo casi todo el año y se anima mucho en verano.</p>
 <h2>Lo mejor</h2><ul><li>Playa y pinar a pocos minutos a pie desde cualquier calle.</li><li>Muy cerca del aeropuerto y bien conectado en bus con Barcelona.</li><li>Clubs de tenis, pádel, gimnasios y el carril bici del litoral.</li></ul>
 <h2>A tener en cuenta</h2><ul><li>El comercio del barrio es limitado: para muchas compras hay que ir al centro de Gavà o a Castelldefels.</li><li>El ruido de los aviones depende de la configuración de pistas del aeropuerto.</li><li>La vivienda es de las más caras del Baix Llobregat.</li></ul>
 <h2>Para empezar</h2><div class="grid g2"><a class="plan" href="/vivir-en-gava-mar/"><b>Vivir aquí →</b><span>Trámites, escuelas y servicios</span></a><a class="plan" href="/inmobiliarias/"><b>Inmobiliarias →</b><span>Agencias del barrio</span></a><a class="plan" href="/educacion/"><b>Educación →</b><span>Escuelas e infancia</span></a><a class="plan" href="/salud/"><b>Salud →</b><span>CAP, hospital y farmacias</span></a></div>''',
