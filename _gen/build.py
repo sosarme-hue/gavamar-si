@@ -69,6 +69,8 @@ T={'es':dict(sub='La guía ciudadana de Gavà Mar',biz='Para empresas',add='Aña
   cr='Content licensed CC BY-NC 4.0 unless stated. Information is indicative: always check official sources.')}
 HOMES={'es':'/','ca':'/ca/','en':'/en/'}
 
+def HS(lang):
+    return f'''<form class="hs" role="search" action="{"/buscar/" if lang=="es" else HOMES[lang]+"buscar/"}" method="get"><input type="search" name="q" placeholder="{ {'es':'Buscar: restaurantes, farmacia, bus, playa…','ca':'Cerca: restaurants, farmàcia, bus, platja…','en':'Search: restaurants, pharmacy, bus, beach…'}[lang] }" aria-label="{ {'es':'Buscar en la guía','ca':'Cercar a la guia','en':'Search the guide'}[lang] }" autocomplete="off"><button type="submit" aria-label="{ {'es':'Buscar','ca':'Cercar','en':'Search'}[lang] }">⌕</button><div class="results hres" aria-live="polite"></div></form>'''
 def header(path,lang):
     t=T[lang]
     _a=(ALT.get(path) if 'ALT' in globals() else None) or HOMES
@@ -83,7 +85,7 @@ def header(path,lang):
         else: nav+=f'<li><a href="{u}"{cur}>{_mt(n,lang)}</a></li>'
     return f'''<a class="skip" href="#main">Saltar al contenido</a>
 <header class="top"><div class="w bar"><a class="brand" href="{HOMES[lang]}">{LOGO}<span>Gavà Mar <em>Sí</em><small>{t['sub']}</small></span></a>
-<form class="hs" role="search" action="{"/buscar/" if lang=="es" else HOMES[lang]+"buscar/"}" method="get"><input type="search" name="q" placeholder="{ {'es':'Buscar: restaurantes, farmacia, bus, playa…','ca':'Cerca: restaurants, farmàcia, bus, platja…','en':'Search: restaurants, pharmacy, bus, beach…'}[lang] }" aria-label="{ {'es':'Buscar en la guía','ca':'Cercar a la guia','en':'Search the guide'}[lang] }" autocomplete="off"><button type="submit" aria-label="{ {'es':'Buscar','ca':'Cercar','en':'Search'}[lang] }">⌕</button><div class="results hres" aria-live="polite"></div></form>
+{'' if path in HOMES.values() else HS(lang)}
 <div class="acts"><a class="pill" href="https://guias.ai/es/servicios/?origen=gavamar.si" rel="noopener">{t['biz']}</a><nav class="lang" aria-label="Idioma">{langs}</nav><a class="btn" href="/anade-tu-negocio/">{t['add']}</a><button class="menu-t" aria-expanded="false" aria-controls="nav">☰ {t['menu']}</button></div></div>
 <nav class="nav" id="nav" aria-label="Principal"><ul class="w">{nav}</ul></nav></header>'''
 
@@ -477,7 +479,7 @@ for lang,c in HOME.items():
     jj=''.join(f'<a href="{u}"{" class=hot" if h else ""}><b>{n}</b><span>{d}</span></a>' for n,d,u,h in c['j'])
     of=''.join(f'<a href="{u}" rel="noopener">{n}</a>' for n,u in c['of'])
     body=f'''<section class="hero"><div class="w"><div><span class="label">Gavà · Baix Llobregat · Barcelona</span><h1>{c['h1']}</h1><p class="lead">{c['lead']}</p>
-<form class="search" role="search"><input type="search" placeholder="{c['ph']}" aria-label="{c['ask']}"><button class="btn" type="submit">{c['go']}</button></form><div class="results" aria-live="polite"></div>
+<form class="search" role="search" action="{'/buscar/' if lang=='es' else HOMES[lang]+'buscar/'}"><input type="search" name="q" placeholder="{c['ph']}" aria-label="{c['ask']}" autocomplete="off"><button class="btn" type="submit">{c['go']}</button></form><div class="results" aria-live="polite"></div>
 <span class="label" style="margin-top:18px">{c['top']}</span><div class="chips">{chips}</div></div>
 <figure><img src="/img/pasarela-dunas.webp" alt="{c['cap']}" width="760" height="570" fetchpriority="high"><figcaption>✦ {c['cap']}</figcaption></figure></div></section>
 <section class="band"><div class="w"><h2>{c['planT']}</h2><div class="grid g4">{plan}</div></div></section>
@@ -503,7 +505,7 @@ open(OUT+'/assets/indice.json','w').write(json.dumps(_IDX,ensure_ascii=False,sep
 for _l,_hp in HOMES.items():
     _bp='/buscar/' if _l=='es' else _hp+'buscar/'
     _t={'es':('Buscar en Gavà Mar Sí','Buscar','Busca negocios, playas, transporte, salud y todo lo que hay en la guía.'),'ca':('Cerca a Gavà Mar Sí','Cercar','Cerca negocis, platges, transport, salut i tot el que hi ha a la guia.'),'en':('Search Gavà Mar Sí','Search','Find businesses, beaches, transport, health and everything in the guide.')}[_l]
-    doc(_bp,_t[0],_t[2],f'''<section class="phead"><div class="w"><h1>{_t[0].replace('Gavà Mar Sí','<i>Gavà Mar Sí</i>')}</h1><p class="lead">{_t[2]}</p><form id="bform" class="search" role="search"><input id="bq" type="search" aria-label="{_t[1]}" autocomplete="off"><button class="btn" type="submit">{_t[1]}</button></form></div></section><div class="w page"><article class="prose" id="buscar" aria-live="polite"></article></div>''',lang=_l,extra_head='<meta name="robots" content="noindex,follow">')
+    doc(_bp,_t[0],_t[2],f'''<section class="phead"><div class="w"><h1>{_t[0].replace('Gavà Mar Sí','<i>Gavà Mar Sí</i>')}</h1><p class="lead">{_t[2]}</p></div></section><div class="w page"><article class="prose" id="buscar" aria-live="polite"></article></div>''',lang=_l,extra_head='<meta name="robots" content="noindex,follow">')
 urls=list(dict.fromkeys(list(HOMES.values())+[p[0] for p in PAGES]+['/directorio/'+x['slug']+'/' for x in BIZ]))
 # lastmod real: se mantiene la fecha anterior si la página no ha cambiado; si cambia, la fecha de hoy (Madrid); los artículos, nunca antes de su fecha
 import datetime as _dt, re as _r2

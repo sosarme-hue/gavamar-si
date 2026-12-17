@@ -43,10 +43,10 @@ function bind(f,r,lim){if(!f||!r)return;var q=f.querySelector('input');
 bind(document.querySelector('.search'),document.querySelector('.search~.results'),8);
 bind(document.querySelector('.hs'),document.querySelector('.hs .hres'),8);
 var B=document.getElementById('buscar');
-if(B){var qs=new URLSearchParams(location.search).get('q')||'',bi=document.querySelector('.hs input'),bq=document.getElementById('bq');if(bq){bq.value=qs;bq.focus()}if(bi)bi.value=qs;
+if(B){var qs=new URLSearchParams(location.search).get('q')||'',bi=document.querySelector('.hs input'),bq=bi;if(bi){bi.value=qs;bi.focus()}
   var run=function(v){if(!v){B.innerHTML='';return}idx(function(I){var out=gmSearch(I,v,200);var pages=out.filter(function(p){return p.u.indexOf('/directorio/')!==0}),biz=out.filter(function(p){return p.u.indexOf('/directorio/')===0});
     B.innerHTML='<p class="small">'+out.length+' '+MSG[4]+' «'+esc(v)+'»</p>'+(pages.length?'<h2>'+({es:'Secciones y artículos',ca:'Seccions i articles',en:'Sections and articles'}[L0])+'</h2><div class="results show sr">'+pages.map(item).join('')+'</div>':'')+(biz.length?'<h2>'+({es:'Negocios',ca:'Negocis',en:'Businesses'}[L0])+' ('+biz.length+')</h2><div class="results show sr">'+biz.map(item).join('')+'</div>':'')+(out.length?'':'<div class="results show sr">'+none(v)+'</div>')})};
-  run(qs);var bf=document.getElementById('bform');if(bf)bf.addEventListener('submit',function(e){e.preventDefault();var v=bq.value.trim();history.replaceState(null,'',SP+'?q='+encodeURIComponent(v));run(v)})}
+  run(qs);var bf=document.querySelector('.hs');if(bf)bf.addEventListener('submit',function(e){e.preventDefault();e.stopImmediatePropagation();var v=bq.value.trim();history.replaceState(null,'',SP+'?q='+encodeURIComponent(v));document.querySelector('.hres').classList.remove('show');run(v)},true)}
 // tiempo (Open-Meteo, sin clave)
 var wx=document.getElementById('wx');
 if(wx){var L=wx.getAttribute('data-l')||'es',D={es:['dom','lun','mar','mié','jue','vie','sáb'],ca:['dg','dl','dt','dc','dj','dv','ds'],en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']}[L],NOW={es:'Ahora',ca:'Ara',en:'Now'}[L];
