@@ -108,3 +108,32 @@ h2,h3{clear:both}
 @media(max-width:860px){.phead.hi .w{grid-template-columns:1fr;gap:16px}.phfig img{margin:0 auto;max-height:300px}.phfig figcaption{text-align:center}}
 .note.warn{background:#fde8e6;color:#8a1c12}.hint{font-size:13px;color:#666;margin:4px 0 12px}.f input[type=file]{padding:10px;background:#fff;border:1px dashed var(--line);border-radius:12px;width:100%}
 .guardbox{background:#e6f4f1;border:2px solid var(--sea);border-radius:18px;padding:20px 24px;margin:0 0 22px}.guardbox h2{margin:0 0 8px;font-size:24px}.btn.big{font-size:17px;padding:14px 22px}.guardbox .small{font-size:14px;margin:8px 0 0}
+/* Menú agrupado con desplegables */
+nav ul.w{overflow:visible;justify-content:flex-start;gap:30px}
+nav li{position:relative}
+nav .car{font-size:10px;margin-left:5px;opacity:.6}
+nav .sub{display:none;position:absolute;top:100%;left:-14px;z-index:60;min-width:230px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px #163e3e22;padding:8px 0;flex-direction:column;gap:0}
+nav .sub a{padding:8px 16px;font-weight:600;white-space:nowrap;box-shadow:none!important;color:var(--ink)}
+nav .sub a:hover{background:var(--sand)}
+nav li.dd:hover>.sub,nav li.dd:focus-within>.sub{display:flex}
+@media(max-width:900px){nav ul.w{gap:0}nav .sub{display:flex;position:static;border:0;box-shadow:none;padding:0 0 6px 14px;min-width:0;background:none}nav .sub a{padding:7px 0;font-size:13px;border-bottom:0}nav .car{display:none}}
+/* Experiencias */
+.xpgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:1000px){.xpgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.xpgrid{grid-template-columns:1fr}}
+.prose .xpgrid{grid-template-columns:repeat(2,1fr)}
+.xp{position:relative;display:block;border-radius:16px;overflow:hidden;aspect-ratio:4/5;text-decoration:none;color:#fff;background:#163e3e}
+.xp img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.xp:hover img{transform:scale(1.05)}
+.xp span{position:absolute;inset:auto 0 0 0;padding:16px;background:linear-gradient(transparent,#0c2626e6 55%)}
+.xp b{display:block;font:700 19px/1.2 Georgia,serif;color:#fff}
+.xp small{display:block;margin-top:4px;font:13px/1.35 system-ui;color:#ffffffd9}
+/* Contraste AA */
+:root{--terra:#a63f26}
+.pill{background:#b04a1c}
+.ev.sun .d{background:#8a5a0c}
+.join .grid a.hot{background:#a63f26}.join .grid a.hot span{color:#fff}
+figcaption{color:#595959}
+.hero figcaption,.phfig figcaption{color:#3d3d3d}
+.net .btn{background:#b04a1c}
+.foot .brand em,.net .brand em{color:#f6a27a}

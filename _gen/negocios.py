@@ -39,8 +39,25 @@ CAT={ # categoría Google -> (nombre ES, sección)
 'Monument':('Monumento','ocio'),'Concert hall':('Eventos y música','ocio'),'Orchard':('Huertos de ocio','ocio'),'Vegetable wholesaler':('Huertos de ocio','ocio'),'Amusement park':('Parque recreativo','ocio'),
 }
 EXCL_T={'Les Marines Restaurant','La casa sigma de Ohio','Nada','Gava','Embajada S.M.Británica','Sweed Club','Cotxe','GAVA','Huertos de Ocio de Gavá'}
+# Fichas duplicadas: el mismo negocio con dos perfiles. Se queda el de más opiniones y se redirige el otro.
+MERGE={'Hotel Tropical Gavà Mar':'Playa Grande by Tropical Hotel',            # mismo hotel, mismo teléfono y dirección
+ 'Restaurant Tropical Beach by Singular\'s':'Restaurante Playa Grande',    # mismo restaurante, mismo teléfono y dirección
+ 'El Banquete Medieval':'El Castillo de las Tinieblas',                     # el espectáculo del mismo local
+ 'Sabàtic Gavà Mar, Barcelona, a Tribute Portfolio Hotel':'AC Hotel Gava Mar'}  # el AC Hotel pasó a llamarse Sabàtic
+RENAME={'AC Hotel Gava Mar':'Sabàtic Gavà Mar (antes AC Hotel Gavà Mar)'}
+REDIR={}
+_best={}
+for x in RAW:
+    k=x['title']
+    if k not in _best or (x.get('votes_count') or 0)>(_best[k].get('votes_count') or 0): _best[k]=x
 BIZ=[];seen=set()
 for x in RAW:
+    if _best.get(x['title']) is not x:
+        REDIR[slug(x['title'])+'-2']=slug(x['title']); continue
+    if x['title'] in MERGE:
+        REDIR[slug(x['title'])]=slug(RENAME.get(MERGE[x['title']],MERGE[x['title']])); continue
+    if x['title'] in RENAME:
+        REDIR[slug(x['title'])]=slug(RENAME[x['title']]); x=dict(x,title=RENAME[x['title']])
     a=x.get('address') or ''; c=x.get('category')
     if not(('08850' in a) or ('Gavà' in a)) or (x.get('latitude') or 99)>41.283: continue
     if c not in CAT or x['title'] in EXCL_T: continue
@@ -62,6 +79,7 @@ def fichas_cards(items):
 def by_sec(k,sub=None):
     L=[b for b in BIZ if b['sec']==k and (sub is None or b['cat_es'] in sub)]
     return sorted(L,key=lambda b:-(b.get('votes_count') or 0))
+SCHEMA_T={'Mediterranean restaurant':'Restaurant','Restaurant':'Restaurant','Catalonian restaurant':'Restaurant','Family restaurant':'Restaurant','Japanese restaurant':'Restaurant','Pizza restaurant':'Restaurant','Grill':'Restaurant','Bar & grill':'Restaurant','Brasserie':'Restaurant','Beach club':'Restaurant','Bar':'BarOrPub','Stand bar':'BarOrPub','Cafe':'CafeOrCoffeeShop','Espresso bar':'CafeOrCoffeeShop','Bakery':'Bakery','Pastry shop':'Bakery','Ice cream shop':'IceCreamShop','Hotel':'Hotel','Campground':'Campground','Holiday apartment rental':'LodgingBusiness','Pharmacy':'Pharmacy','Dental clinic':'Dentist','Dentist':'Dentist','Doctor':'Physician','Gym':'ExerciseGym','Fitness center':'ExerciseGym','Tennis court':'SportsActivityLocation','Supermarket':'GroceryStore','Grocery store':'GroceryStore','Hair salon':'HairSalon','Hairdresser':'HairSalon','Beauty salon':'BeautySalon','Spa':'DaySpa','Veterinarian':'VeterinaryCare','Lawyer':'Attorney','Electrician':'Electrician','Auto repair shop':'AutoRepair','Gas station':'GasStation','Amusement park':'AmusementPark','Real estate agency':'RealEstateAgent','Real estate agent':'RealEstateAgent'}
 def ficha(b):
     path=f'/directorio/{b["slug"]}/'; st,su,_=SEC[b['sec']]
     a=clean_addr(b.get('address') or 'Gavà Mar'); ph=tel(b.get('phone')); url=b.get('url') or ''
@@ -77,8 +95,11 @@ def ficha(b):
     rows+=f'<tr><th>Cómo llegar</th><td><a href="{maps}" rel="noopener">Ver en el mapa ↗</a></td></tr>'
     near=[o for o in by_sec(b['sec']) if o['slug']!=b['slug']][:4]
     ld={"@context":"https://schema.org","@type":"LocalBusiness","name":b['title'],"address":{"@type":"PostalAddress","streetAddress":a,"postalCode":"08850","addressLocality":"Gavà","addressCountry":"ES"},"geo":{"@type":"GeoCoordinates","latitude":b['latitude'],"longitude":b['longitude']}}
+    ld['@type']=SCHEMA_T.get(b.get('category'),{'comer':'FoodEstablishment','dormir':'LodgingBusiness','inmo':'RealEstateAgent','deporte':'SportsActivityLocation','salud':'HealthAndBeautyBusiness','tiendas':'Store','pro':'ProfessionalService','edu':'EducationalOrganization','ocio':'TouristAttraction'}.get(b['sec'],'LocalBusiness'))
+    ld['@id']=SITE+path; ld['hasMap']=maps; ld['areaServed']={"@type":"Place","name":"Gavà Mar"}
     if b.get('phone'): ld['telephone']=b['phone']
-    if url: ld['url']=url
+    if url: ld['url']=url; ld['sameAs']=[url]
+    BC=[('Inicio','/'),('Directorio','/directorio/'),(st,su),(b['title'],path)]
     INDEX.append({'u':path,'t':b['title'],'d':b['cat_es']+' · '+a,'k':b['cat_es']+' '+b['sec']+' '+' '.join(extra)})
     body=f'''<section class="phead"><div class="w"><div class="crumbs"><a href="/">Inicio</a> › <a href="/directorio/">Directorio</a> › <a href="{su}">{st}</a></div><span class="label">{b["cat_es"]} · Gavà Mar</span><h1>{html.escape(b["title"])}</h1><p class="lead">{b["cat_es"]} en Gavà Mar, {html.escape(a.split(", 08850")[0])}.</p></div></section>
 <div class="w page"><article class="prose"><h2>Ficha</h2><table class="tbl ficha">{rows}</table>
@@ -87,4 +108,4 @@ def ficha(b):
 <p class="baja" style="font-size:14px;margin:-.4rem 0 1.4rem"><a href="/tu-opinion/?baja=1&amp;pagina={_up.quote(b["title"]+" — "+SITE+path)}" rel="nofollow" style="color:#5b6b75">¿Es tu negocio y prefieres no aparecer? Solicita la baja →</a></p>
 {'<h2>Más en '+st+'</h2>'+fichas_cards(near) if near else ''}</article><aside class="aside">{ASIDE_STD}</aside></div>'''
     doc(path,f'{b["title"]} · {b["cat_es"]} en Gavà Mar | Gavà Mar Sí',f'{b["title"]}: {b["cat_es"].lower()} en Gavà Mar. Dirección, teléfono, web, valoración y mapa.',body,
-        extra_head='<script type="application/ld+json">'+_j.dumps(ld,ensure_ascii=False)+'</script>')
+        extra_head='<script type="application/ld+json">'+_j.dumps(ld,ensure_ascii=False)+'</script>'+bc_ld(BC))

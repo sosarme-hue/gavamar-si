@@ -27,7 +27,21 @@ IC={ # iconos lineales 24x24
 }
 def svg(k): return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+IC[k]+'"/></svg>'
 
-NAV=[('Qué ver','/visitar/'),('Playas','/playas/'),('Naturaleza','/naturaleza/'),('Comer y beber','/comer-y-beber/'),('Dormir','/dormir/'),('Tiendas y servicios','/tiendas-y-servicios/'),('Agenda','/agenda/'),('Transporte','/moverse/'),('Salud','/salud/'),('El tiempo','/el-tiempo/'),('Vivir aquí','/vivir-en-gava-mar/'),('Deportes','/deportes/'),('Inmobiliarias','/inmobiliarias/'),('Historia','/historia/'),('Blog','/blog/')]
+MENU=[('Descubrir','/visitar/',[('Qué ver','/visitar/'),('Playas','/playas/'),('Naturaleza','/naturaleza/'),('Historia','/historia/'),('Gavà Mar en un día','/gava-mar-en-un-dia/')]),
+('Comer y dormir','/comer-y-beber/',[('Restaurantes y terrazas','/comer-y-beber/'),('Hoteles','/dormir/'),('Apartamentos','/dormir/#apartamentos')]),
+('Planes','/experiencias/',[('Experiencias destacadas','/experiencias/'),('Agenda','/agenda/'),('Deportes','/deportes/'),('Ocio','/ocio/'),('Paseos y excursiones','/experiencias/paseos-entre-dunas/')]),
+('Servicios','/salud/',[('Salud','/salud/'),('Farmacia de guardia','/salud/#guardia-hoy'),('Transporte','/moverse/'),('Educación','/educacion/'),('El tiempo','/el-tiempo/'),('Información práctica','/informacion-practica/')]),
+('Vivir aquí','/vivir-en-gava-mar/',[('Vivir en Gavà Mar','/vivir-en-gava-mar/'),('Inmobiliarias','/inmobiliarias/'),('Profesionales','/profesionales/'),('Comercios','/tiendas-y-servicios/')]),
+('Directorio','/directorio/',[]),
+('Blog','/blog/',[])]
+MENU_T={'Descubrir':('Descobrir','Discover'),'Qué ver':('Què veure','What to see'),'Playas':('Platges','Beaches'),'Naturaleza':('Natura','Nature'),'Historia':('Història','History'),'Gavà Mar en un día':('Gavà Mar en un dia','Gavà Mar in a day'),
+'Comer y dormir':('Menjar i dormir','Eat & stay'),'Restaurantes y terrazas':('Restaurants i terrasses','Restaurants & terraces'),'Hoteles':('Hotels','Hotels'),'Apartamentos':('Apartaments','Apartments'),
+'Planes':('Plans','Things to do'),'Experiencias destacadas':('Experiències destacades','Featured experiences'),'Agenda':('Agenda','What’s on'),'Deportes':('Esports','Sports'),'Ocio':('Lleure','Leisure'),'Paseos y excursiones':('Passejades i excursions','Walks & trips'),
+'Servicios':('Serveis','Services'),'Salud':('Salut','Health'),'Farmacia de guardia':('Farmàcia de guàrdia','Pharmacy on duty'),'Transporte':('Transport','Transport'),'Educación':('Educació','Education'),'El tiempo':('El temps','Weather'),'Información práctica':('Informació pràctica','Practical info'),
+'Vivir aquí':('Viure-hi','Living here'),'Vivir en Gavà Mar':('Viure a Gavà Mar','Living in Gavà Mar'),'Inmobiliarias':('Immobiliàries','Real estate'),'Profesionales':('Professionals','Professionals'),'Comercios':('Comerços','Shops'),
+'Directorio':('Directori','Directory'),'Blog':('Blog','Blog')}
+def _mt(n,lang): return n if lang=='es' else MENU_T.get(n,(n,n))[0 if lang=='ca' else 1]
+NAV=[(n,u) for _,_,subs in MENU for n,u in subs]+[(n,u) for n,u,subs in MENU if not subs]
 SIS=[('Castelldefels','castelldefels'),('Sitges','sitges'),('Vilanova i la Geltrú','vilanova'),('Garraf','garraf'),('Sant Pere de Ribes','santperederibes'),('Sant Cugat del Vallès','santcugat'),('Vilafranca del Penedès','vilafranca'),('Calafell','calafell'),('Salou','salou'),('Cadaqués','cadaques'),('Eivissa','eivissa')]
 INDEX=[]
 
@@ -55,7 +69,14 @@ HOMES={'es':'/','ca':'/ca/','en':'/en/'}
 def header(path,lang):
     t=T[lang]
     langs=''.join('<a href="%s"%s hreflang="%s">%s</a>'%(HOMES[l],' class="on" aria-current="true"' if l==lang else '',l,l.upper()) for l in ('es','ca','en'))
-    nav=''.join('<li><a href="%s"%s>%s</a></li>'%(u,' aria-current="page"' if path.startswith(u) else '',n) for n,u in NAV)
+    def _on(u): u=u.split('#')[0]; return path==u or (u!='/' and path.startswith(u))
+    nav=''
+    for n,u,subs in MENU:
+        cur=' aria-current="page"' if (_on(u) or any(_on(x) for _,x in subs)) else ''
+        if subs:
+            sub=''.join(f'<li><a href="{x}">{_mt(m,lang)}</a></li>' for m,x in subs)
+            nav+=f'<li class="dd"><a href="{u}"{cur} aria-haspopup="true">{_mt(n,lang)}<span class="car" aria-hidden="true">▾</span></a><ul class="sub">{sub}</ul></li>'
+        else: nav+=f'<li><a href="{u}"{cur}>{_mt(n,lang)}</a></li>'
     return f'''<a class="skip" href="#main">Saltar al contenido</a>
 <header class="top"><div class="w bar"><a class="brand" href="{HOMES[lang]}">{LOGO}<span>Gavà Mar <em>Sí</em><small>{t['sub']}</small></span></a>
 <div class="acts"><a class="pill" href="https://guias.ai/es/servicios/?origen=gavamar.si" rel="noopener">{t['biz']}</a><nav class="lang" aria-label="Idioma">{langs}</nav><a class="btn" href="/anade-tu-negocio/">{t['add']}</a><button class="menu-t" aria-expanded="false" aria-controls="nav">☰ {t['menu']}</button></div></div>
@@ -129,6 +150,25 @@ HEADIMG={'/visitar/':('como-llegar-paseo.webp','El paseo marítimo de Gavà Mar'
 '/blog/':('blog-platja-gava-mar.webp','La playa de Gavà Mar'),
 '/normas/':('dunas-gava-mar.webp','Dunas protegidas con cuerda en la playa'),
 '/creditos-de-las-fotos/':('pasarela-dunas.webp','Pasarela entre las dunas de Gavà Mar')}
+def bc_ld(items):
+    return '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":SITE+u} for i,(n,u) in enumerate(items)]},ensure_ascii=False)+'</script>'
+def page_ld(path,h1,desc):
+    name=h1.replace('<i>','').replace('</i>','')
+    parts=[('Inicio','/')]
+    segs=[x for x in path.strip('/').split('/') if x]
+    for i in range(1,len(segs)):
+        u='/'+'/'.join(segs[:i])+'/'
+        t=next((p[3] for p in PAGES if p[0]==u),None)
+        if t: parts.append((t.replace('<i>','').replace('</i>',''),u))
+    parts.append((name,path))
+    out=bc_ld(parts)
+    if path.startswith('/playas/platja-'):
+        out+='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"Beach","name":name,"description":desc,"url":SITE+path,"containedInPlace":{"@type":"City","name":"Gavà"}},ensure_ascii=False)+'</script>'
+    elif path.startswith('/experiencias/') and path!='/experiencias/' or path.startswith('/historia/'):
+        out+='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"Article","headline":name,"description":desc,"url":SITE+path,"inLanguage":"es","about":{"@type":"Place","name":"Gavà Mar"},"publisher":{"@type":"Organization","name":"Gavà Mar Sí","url":SITE}},ensure_ascii=False)+'</script>'
+    elif path=='/experiencias/':
+        out+='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"ItemList","name":name,"itemListElement":[{"@type":"ListItem","position":i+1,"url":SITE+'/experiencias/'+x[0]+'/',"name":x[1]} for i,x in enumerate(XP)]},ensure_ascii=False)+'</script>'
+    return out
 def head_img(path):
     if path.startswith('/blog/') and path!='/blog/': return None
     return HEADIMG.get(path,('platja-gava-1100.webp','La playa de Gavà'))
@@ -142,7 +182,7 @@ def render_pages():
         fig=f'<figure class="phfig"><img src="/img/{hi[0]}" alt="{html.escape(hi[1])}" fetchpriority="high"><figcaption>{html.escape(hi[1])}</figcaption></figure>' if hi else ''
         body=f'''<section class="phead{' hi' if hi else ''}"><div class="w"><div class="phtx">{cr}<span class="label">{label}</span><h1>{h1}</h1><p class="lead">{lead}</p></div>{fig}</div></section>
 <div class="w page"><article class="prose">{prose}</article><aside class="aside">{aside}{ASIDE_STD}</aside></div>'''
-        doc(path,title,desc,body)
+        doc(path,title,desc,body,extra_head=page_ld(path,h1,desc))
 
 ASIDE_STD=f'''<div class="panel"><h3>¿Falta algo o ha cambiado?</h3><p>Esta guía la mejoramos entre todos. Si ves un dato que no es correcto, avísanos.</p><a class="btn" href="/tu-opinion/">Corregir un dato</a></div>
 <div class="panel"><h3>Información oficial</h3><p>Horarios, normas y trámites pueden cambiar. Confírmalos siempre en la web del Ajuntament de Gavà.</p><a href="{AJ}" rel="noopener">gavaciutat.cat ↗</a></div>'''
@@ -229,7 +269,7 @@ kw='comer restaurante arroz paella pescado chiringuito bar cafe terraza heladeri
 page('/dormir/','Dormir','Dónde dormir en Gavà Mar: hoteles y apartamentos junto al mar | Gavà Mar Sí','Dónde dormir en <i>Gavà Mar</i>',
 'Hoteles frente al mar, apartamentos turísticos y alojamientos cerca del aeropuerto de Barcelona, a pocos pasos de la playa.',
 f'''<h2>Por qué alojarse aquí</h2><ul><li>Playa y pinar a la puerta.</li><li>Muy cerca del aeropuerto de Barcelona-El Prat.</li><li>Conexión directa en bus con el centro de Barcelona.</li><li>Más tranquilo que la ciudad, también en verano.</li></ul>
-<h2>Tipos de alojamiento</h2><div class="grid g2"><div class="panel"><h3>Hoteles</h3><p>Junto al paseo marítimo y en la avenida Europa, muchos con piscina y aparcamiento.</p></div><div class="panel"><h3>Apartamentos turísticos</h3><p>Comprueba que tengan número de registro de turismo (HUT) de la Generalitat.</p></div></div>
+<h2>Tipos de alojamiento</h2><div class="grid g2"><div class="panel"><h3>Hoteles</h3><p>Junto al paseo marítimo y en la avenida Europa, muchos con piscina y aparcamiento.</p></div><div class="panel" id="apartamentos"><h3>Apartamentos turísticos</h3><p>Comprueba que tengan número de registro de turismo (HUT) de la Generalitat.</p></div></div>
 <p>Mientras completamos el directorio, puedes <a href="{MAPS('hoteles')}" rel="noopener">ver los alojamientos en el mapa ↗</a>.</p>
 <div class="note">Consejo: en verano y en congresos de Barcelona los precios suben mucho. Reserva con antelación.</div>''',
 kw='dormir hotel apartamento alojamiento hostal aeropuerto reservar')
@@ -330,7 +370,7 @@ F=lambda n,l,t='text',req=True:f'<label for="{n}">{l}</label><input id="{n}" nam
 TA=lambda n,l:f'<label for="{n}">{l}</label><textarea id="{n}" name="{n}" required></textarea>'
 page('/anade-tu-negocio/','Participa','Añade tu negocio gratis a Gavà Mar Sí','Añade tu <i>negocio</i>',
 'Si tienes un negocio en Gavà Mar, la ficha básica en la guía es gratuita. Rellena el formulario y la publicamos tras revisarla.',
-'<h2>Ficha gratuita</h2><ul><li>Nombre, categoría y descripción.</li><li>Dirección, teléfono, web y horario.</li><li>Enlace en el mapa.</li></ul>'+'<div id="formulario"></div><div class="note" id="envio-msg" hidden></div><form class="f" action="/enviar-negocio.php" method="post" enctype="multipart/form-data">'+F('nombre','Nombre del negocio')+F('categoria','Categoría (restaurante, hotel, tienda…)')+F('direccion','Dirección')+F('telefono','Teléfono','tel')+F('web','Web o redes','url',False)+F('email','Tu correo','email')+TA('descripcion','Descripción breve y horario')+'<label for="adjuntos">Fotos, logo o documentos (opcional)</label><input id="adjuntos" name="adjuntos[]" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.gif,.pdf,.doc,.docx"><p class="hint" id="adj-info">Hasta 5 archivos y 8 MB en total. Formatos: JPG, PNG, WEBP, GIF, PDF o Word.</p><div style="position:absolute;left:-9999px" aria-hidden="true"><label for="web_empresa">No rellenar</label><input id="web_empresa" name="web_empresa" type="text" tabindex="-1" autocomplete="off"></div><input type="hidden" name="t" id="form-t" value=""><button class="btn" type="submit">Enviar mi negocio</button><p style="font-size:13px">Revisamos cada solicitud antes de publicarla. Te responderemos al correo que indiques.</p></form>'+FORM_JS+'<h2>¿Quieres más visibilidad?</h2><p>Ficha destacada, web propia o campañas locales: consulta los <a href="https://guias.ai/es/servicios/?origen=gavamar.si" rel="noopener">servicios para empresas de Guias.ai</a>.</p>',
+'<h2>Ficha gratuita</h2><ul><li>Nombre, categoría y descripción.</li><li>Dirección, teléfono, web y horario.</li><li>Enlace en el mapa.</li></ul>'+'<div id="formulario"></div><div class="note" id="envio-msg" hidden></div><form class="f" action="/enviar-negocio.php" method="post" enctype="multipart/form-data">'+F('nombre','Nombre del negocio')+F('categoria','Categoría (restaurante, hotel, tienda…)')+F('direccion','Dirección')+F('telefono','Teléfono','tel')+F('web','Web o redes','url',False)+F('email','Tu correo','email')+TA('descripcion','Descripción breve y horario')+'<label for="adjuntos">Fotos, logo o documentos (opcional)</label><input id="adjuntos" name="adjuntos[]" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.gif,.pdf,.doc,.docx"><p class="hint" id="adj-info">Hasta 5 archivos y 8 MB en total. Formatos: JPG, PNG, WEBP, GIF, PDF o Word.</p><div style="position:absolute;left:-9999px" aria-hidden="true"><label for="web_empresa">No rellenar</label><input id="web_empresa" name="web_empresa" type="text" tabindex="-1" autocomplete="off"></div><input type="hidden" name="t" id="form-t" value=""><label class="chk" style="display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:6px 0 12px"><input type="checkbox" name="privacidad" required style="width:auto;margin-top:3px"> <span>He leído la <a href="/politica-de-privacidad/">política de privacidad</a> y acepto que tratéis estos datos para revisar y publicar la ficha.</span></label><button class="btn" type="submit">Enviar mi negocio</button><p style="font-size:13px"><b>Qué pasa con tus datos:</b> el formulario y los archivos llegan por correo a info@guias.ai; los adjuntos no se guardan en el servidor web. Revisamos cada solicitud, te respondemos al correo que indiques y, si no se publica, borramos la solicitud y sus archivos en un máximo de 3 meses. Más detalles en la <a href="/politica-de-privacidad/">política de privacidad</a>.</p></form>'+FORM_JS+'<h2>¿Quieres más visibilidad?</h2><p>Ficha destacada, web propia o campañas locales: consulta los <a href="https://guias.ai/es/servicios/?origen=gavamar.si" rel="noopener">servicios para empresas de Guias.ai</a>.</p>',
 kw='añadir negocio alta empresa ficha gratis anunciar publicidad')
 page('/colabora/','Participa','Colabora con Gavà Mar Sí','Colabora con <i>la guía</i>',
 'Envía un evento, propón una idea o únete al proyecto. Esta guía la hacemos entre todos.',
@@ -353,7 +393,7 @@ LEG='<p>Titular del sitio: Alejandro Rosás Navarro. Contacto: <a href="mailto:'
 page('/aviso-legal/','Legal','Aviso legal | Gavà Mar Sí','Aviso <i>legal</i>','Condiciones de uso de gavamar.si.',
 LEG+'<p>La información de esta web es orientativa y puede contener errores o estar desactualizada. Confirma siempre horarios, precios y normas en las fuentes oficiales. Los enlaces externos son responsabilidad de sus titulares.</p><p>Los textos se publican bajo licencia CC BY-NC 4.0 salvo indicación. Las fotografías tienen la licencia indicada en <a href="/creditos-de-las-fotos/">Créditos de las fotos</a>.</p>',kw='aviso legal')
 page('/politica-de-privacidad/','Legal','Política de privacidad | Gavà Mar Sí','Política de <i>privacidad</i>','Cómo tratamos tus datos.',
-LEG+'<p>Esta web no tiene registro de usuarios. Los formularios abren tu programa de correo: los datos que nos envías se usan solo para responder y revisar tu aportación, y no se ceden a terceros. Puedes pedir el acceso, rectificación o supresión escribiendo al correo de contacto.</p>',kw='privacidad datos rgpd')
+LEG+'<p>Última actualización: 17 de diciembre de 2026.</p><h2>Qué datos tratamos y cómo llegan</h2><ul><li><b>Formulario «Añade tu negocio».</b> Se envía desde la web: el servidor recibe los datos (nombre del negocio, persona de contacto, correo, teléfono, dirección, descripción y lo que escribas) y los archivos que adjuntes (hasta 5, máximo 8 MB en total, en formato JPG, PNG, WEBP, GIF, PDF, DOC o DOCX), y los reenvía por correo electrónico a info@guias.ai. <b>Los archivos no se guardan en el servidor web</b>: solo existen de forma temporal mientras se procesa el envío y después quedan únicamente en el buzón de correo de la guía.</li><li><b>Formularios de colaboración y opinión.</b> Abren tu programa de correo con un mensaje ya preparado. Solo recibimos lo que decidas enviar.</li><li><b>Correos que nos escribas</b> directamente a info@guias.ai.</li></ul><p>No hay registro de usuarios, ni analítica, ni publicidad personalizada.</p><h2>Para qué los usamos</h2><p>Para revisar tu solicitud o aportación, responderte y, si se aprueba, publicar la ficha del negocio. En la ficha publicamos solo datos profesionales del negocio (nombre, dirección, teléfono, web, horario, descripción y las fotos que nos autorices). Nunca publicamos tu correo personal ni los documentos que no sean para la ficha.</p><h2>Base legal</h2><p>Tu consentimiento al enviar el formulario o escribirnos (art. 6.1.a RGPD) y, para las fichas publicadas, el interés legítimo de ofrecer una guía local útil (art. 6.1.f RGPD).</p><h2>Cuánto tiempo los guardamos</h2><ul><li>Solicitudes no aprobadas y sus adjuntos: se borran en un máximo de <b>3 meses</b> desde que respondemos.</li><li>Solicitudes aprobadas: mientras la ficha esté publicada, y se borran en un máximo de 3 meses después de darla de baja.</li><li>Correos de opinión y colaboración: hasta resolver la consulta y, como máximo, 12 meses.</li></ul><h2>Quién más interviene</h2><p>Los datos no se ceden a terceros. Intervienen solo los proveedores técnicos necesarios: el alojamiento web y el servicio de correo de la guía, dentro de la Unión Europea o con garantías equivalentes. La previsión del tiempo se pide desde tu navegador a Open-Meteo, que recibe tu dirección IP como en cualquier visita a una web.</p><h2>Tus derechos</h2><p>Puedes pedir el acceso, la rectificación, la supresión, la limitación u oposición y la portabilidad de tus datos, o retirar tu consentimiento, escribiendo a <a href="mailto:info@guias.ai">info@guias.ai</a>. Si tu negocio tiene ficha, también puedes pedir la baja desde la propia ficha. Si crees que no hemos atendido bien tu petición, puedes reclamar ante la <a href="https://www.aepd.es/" rel="noopener">Agencia Española de Protección de Datos ↗</a>.</p>',kw='privacidad datos rgpd')
 page('/politica-de-cookies/','Legal','Política de cookies | Gavà Mar Sí','Política de <i>cookies</i>','Qué cookies usa esta web.',
 '<p>Esta web no instala cookies propias ni de analítica o publicidad. La previsión del tiempo se carga desde Open-Meteo sin cookies. Si en el futuro añadimos analítica, te pediremos el consentimiento antes de activarla.</p>',kw='cookies')
 page('/creditos-de-las-fotos/','Legal','Créditos de las fotos | Gavà Mar Sí','Créditos de las <i>fotos</i>','Autoría y licencia de las imágenes de la guía.',
@@ -364,6 +404,7 @@ exec(open(BASE+'/paginas3.py').read())
 exec(open(BASE+'/historia.py').read())
 exec(open(BASE+'/paginas4.py').read())
 exec(open(BASE+'/agenda.py').read())
+exec(open(BASE+'/experiencias.py').read())
 render_pages()
 for _b in BIZ: ficha(_b)
 HOME={
@@ -406,6 +447,16 @@ HOME['en']=dict(HOME['es'],title='Gavà Mar Sí – The local guide to Gavà Mar
  jT='This guide is built together.',jP='Comment, correct and suggest. Every contribution is checked before publishing.',
  j=[('List your business','Free listing.','/anade-tu-negocio/',0),('Send an event','Festivals and activities.','/colabora/#evento',0),('Fix a listing','Tell us what changed.','/tu-opinion/',0),('Contribute','Photos and texts.','/colabora/',1)],
  ofT='Official information',ofP='Gavà Mar Sí is an independent community website. Always check official sources.',cap='Gavà beach')
+XPH={'es':('Experiencias destacadas','Ocho maneras de vivir Gavà Mar.','Todas las experiencias →'),'ca':('Experiències destacades','Vuit maneres de viure Gavà Mar.','Totes les experiències →'),'en':('Featured experiences','Eight ways to enjoy Gavà Mar.','All experiences →')}
+XPT={'ca':['Un dia a Gavà Mar','Restaurants davant del mar','Les millors terrasses','Viure a Gavà Mar','Passejades entre dunes','Gavà Mar amb nens','Escapades romàntiques','Esports a l’aire lliure'],
+'en':['A day in Gavà Mar','Seafront restaurants','The best terraces','Living in Gavà Mar','Walks among the dunes','Gavà Mar with kids','Romantic getaways','Outdoor sports']}
+def xpc(lang):
+    out=''
+    for i,(sl,t,img,cap,lead,_,_) in enumerate(XP):
+        tt=t if lang=='es' else XPT[lang][i]
+        sm=f'<small>{lead[:80].rsplit(" ",1)[0]}…</small>' if lang=='es' else ''
+        out+=f'<a class="xp" href="/experiencias/{sl}/"><img src="/img/{img}" alt="{html.escape(cap)}" loading="lazy"><span><b>{tt}</b>{sm}</span></a>'
+    return out
 INDEX_HOME=INDEX[:]
 for lang,c in HOME.items():
     chips=''.join(f'<a href="{u}"{" class=hot" if h else ""}>{n}</a>' for n,u,h in c['chips'])
@@ -420,6 +471,7 @@ for lang,c in HOME.items():
 <span class="label" style="margin-top:18px">{c['top']}</span><div class="chips">{chips}</div></div>
 <figure><img src="/img/pasarela-dunas.webp" alt="{c['cap']}" width="760" height="570" fetchpriority="high"><figcaption>✦ {c['cap']}</figcaption></figure></div></section>
 <section class="band"><div class="w"><h2>{c['planT']}</h2><div class="grid g4">{plan}</div></div></section>
+<section class="band soft"><div class="w"><div class="head"><div><h2>{XPH[lang][0]}</h2><p style="margin:8px 0 0">{XPH[lang][1]}</p></div><a href="/experiencias/">{XPH[lang][2]}</a></div><div class="xpgrid">{xpc(lang)}</div></div></section>
 <section class="band" style="padding-top:10px"><div class="w"><div class="head"><div><h2>{c['expT']}</h2><p style="margin:8px 0 0">{c['expP']}</p></div></div><div class="grid">{exp}</div></div></section>
 <section class="band soft"><div class="w"><div class="head"><h2>{c['agT']}</h2><a href="/agenda/">{c['agA']}</a></div><div class="grid">{ag}</div></div></section>
 <section class="band"><div class="w"><div class="head"><h2>{ {'es':'Del blog','ca':'Del blog','en':'From the blog'}[lang] }</h2><a href="/blog/">{ {'es':'Todas las entradas →','ca':'Totes les entrades →','en':'All posts →'}[lang] }</a></div><div class="grid posts">{''.join(post_card(p) for p in POSTS[:3])}</div></div></section>
@@ -429,17 +481,33 @@ for lang,c in HOME.items():
 <section class="band"><div class="w"><h2>{c['ofT']}</h2><p>{c['ofP']}</p><div class="tagrow">{of}</div></div></section>'''
     INDEX.clear(); INDEX.extend(INDEX_HOME)
     doc(HOMES[lang],c['title'],c['desc'],body,lang=lang,search=True,
-        extra_head='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"WebSite","name":"Gavà Mar Sí","url":SITE+HOMES[lang],"inLanguage":lang,"about":{"@type":"Place","name":"Gavà Mar","address":{"@type":"PostalAddress","addressLocality":"Gavà","addressRegion":"Barcelona","addressCountry":"ES"},"geo":{"@type":"GeoCoordinates","latitude":41.268,"longitude":2.024}}},ensure_ascii=False)+'</script>')
+        extra_head='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"WebSite","name":"Gavà Mar Sí","url":SITE+HOMES[lang],"inLanguage":lang,"publisher":{"@type":"Organization","name":"Gavà Mar Sí","url":SITE,"logo":SITE+"/img/favicon.svg","email":MAIL,"parentOrganization":{"@type":"Organization","name":"Guias.ai","url":"https://guias.ai/"}},"about":{"@type":"Place","name":"Gavà Mar","address":{"@type":"PostalAddress","addressLocality":"Gavà","addressRegion":"Barcelona","addressCountry":"ES"},"geo":{"@type":"GeoCoordinates","latitude":41.268,"longitude":2.024}}},ensure_ascii=False)+'</script>')
 # 404
 os.makedirs(OUT+'/404tmp',exist_ok=True)
 doc('/404tmp/','Página no encontrada | Gavà Mar Sí','No encontramos esta página.','<section class="phead"><div class="w"><span class="label">Error 404</span><h1>Esta página se ha ido <i>a la playa.</i></h1><p class="lead">No la encontramos. Prueba desde la portada o el buscador.</p><a class="btn" href="/">Ir a la portada</a></div></section>')
 shutil.move(OUT+'/404tmp/index.html',OUT+'/404.html'); os.rmdir(OUT+'/404tmp')
 open(OUT+'/img/favicon.svg','w').write(LOGO.replace('width="44" height="44" ','').replace(' aria-hidden="true"',' xmlns="http://www.w3.org/2000/svg"'))
-urls=list(HOMES.values())+[p[0] for p in PAGES]+['/directorio/'+x['slug']+'/' for x in BIZ]
-open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{u}</loc><lastmod>2026-12-16</lastmod></url>' for u in urls)+'</urlset>\n')
+urls=list(dict.fromkeys(list(HOMES.values())+[p[0] for p in PAGES]+['/directorio/'+x['slug']+'/' for x in BIZ]))
+# lastmod real: se mantiene la fecha anterior si la página no ha cambiado; si cambia, la fecha de hoy (Madrid); los artículos, nunca antes de su fecha
+import datetime as _dt, re as _r2
+try:
+    from zoneinfo import ZoneInfo as _Z; _hoy=_dt.datetime.now(_Z('Europe/Madrid')).date().isoformat()
+except Exception: _hoy=_dt.date.today().isoformat()
+_prev={}
+try: _prev=dict(_r2.findall(r'<loc>'+_r2.escape(SITE)+r'([^<]+)</loc><lastmod>([^<]+)</lastmod>',open(ROOT+'/sitemap.xml').read()))
+except Exception: pass
+_pd={'/blog/'+p['slug']+'/':p['date'] for p in POSTS}
+def _clean(h): return _r2.sub(r'\?v=[0-9a-f]{8}','',h)
+def _lastmod(u):
+    f=u.strip('/')+'/index.html' if u!='/' else 'index.html'
+    try: same=_clean(open(OUT+'/'+f).read())==_clean(open(ROOT+'/'+f).read())
+    except Exception: same=False
+    d=_prev.get(u) if same and _prev.get(u) else _hoy
+    return max(d,_pd.get(u,'0'))
+open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{u}</loc><lastmod>{_lastmod(u)}</lastmod></url>' for u in urls)+'</urlset>\n')
 open(OUT+'/robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
 open(OUT+'/llms.txt','w').write('# Gavà Mar Sí\n> Guía ciudadana e independiente de Gavà Mar, el barrio marítimo de Gavà (Barcelona).\n\n'+''.join(f'- [{p[3].replace("<i>","").replace("</i>","")}]({SITE}{p[0]}): {p[4]}\n' for p in PAGES))
-open(OUT+'/.htaccess','w').write('ErrorDocument 404 /404.html\nDirectoryIndex index.html\nOptions -Indexes\n<IfModule mod_rewrite.c>\nRewriteEngine On\nRewriteRule ^_gen(/|$) - [R=404,L]\nRewriteCond %{HTTPS} off\nRewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]\nRewriteCond %{HTTP_HOST} ^www\\.(.+)$ [NC]\nRewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]\n</IfModule>\n<IfModule mod_expires.c>\nExpiresActive On\nExpiresByType image/webp "access plus 1 year"\nExpiresByType text/css "access plus 1 month"\nExpiresByType application/javascript "access plus 1 month"\n</IfModule>\n')
+open(OUT+'/.htaccess','w').write(''.join(f'Redirect 301 /directorio/{a}/ /directorio/{z}/\n' for a,z in REDIR.items() if z in {b['slug'] for b in BIZ})+'ErrorDocument 404 /404.html\nDirectoryIndex index.html\nOptions -Indexes\n<IfModule mod_rewrite.c>\nRewriteEngine On\nRewriteRule ^_gen(/|$) - [R=404,L]\nRewriteCond %{HTTPS} off\nRewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]\nRewriteCond %{HTTP_HOST} ^www\\.(.+)$ [NC]\nRewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]\n</IfModule>\n<IfModule mod_expires.c>\nExpiresActive On\nExpiresByType image/webp "access plus 1 year"\nExpiresByType text/css "access plus 1 month"\nExpiresByType application/javascript "access plus 1 month"\n</IfModule>\n')
 print(len(urls),'páginas')
 
 # ---- Copiar el resultado a la raíz del repo, sin tocar .git, _gen ni README.md

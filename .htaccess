@@ -1,3 +1,9 @@
+Redirect 301 /directorio/ac-hotel-gava-mar/ /directorio/sabatic-gava-mar-antes-ac-hotel-gava-mar/
+Redirect 301 /directorio/sabatic-gava-mar-barcelona-a-tribute-portfolio-hotel/ /directorio/sabatic-gava-mar-antes-ac-hotel-gava-mar/
+Redirect 301 /directorio/restaurant-tropical-beach-by-singular-s/ /directorio/restaurante-playa-grande/
+Redirect 301 /directorio/hotel-tropical-gava-mar/ /directorio/playa-grande-by-tropical-hotel/
+Redirect 301 /directorio/el-banquete-medieval/ /directorio/el-castillo-de-las-tinieblas/
+Redirect 301 /directorio/holacamp-barcelona-2/ /directorio/holacamp-barcelona/
 ErrorDocument 404 /404.html
 DirectoryIndex index.html
 Options -Indexes

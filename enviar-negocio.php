@@ -42,6 +42,7 @@ $d = [
 foreach (['Nombre del negocio', 'Categoría', 'Dirección', 'Teléfono', 'Correo', 'Descripción y horario'] as $k) {
   if ($d[$k] === '') volver('faltan');
 }
+if (empty($_POST['privacidad'])) volver('faltan');
 if (!filter_var($d['Correo'], FILTER_VALIDATE_EMAIL)) volver('correo');
 
 // Archivos

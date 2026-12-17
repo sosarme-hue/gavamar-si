@@ -3,7 +3,6 @@
 
 - [Qué ver en Gavà Mar](https://gavamar.si/visitar/): El barrio marinero de Gavà no tiene monumentos de postal: tiene algo mejor, kilómetros de playa con dunas, un pinar que llega hasta la arena y un paseo para recorrerlo a pie o en bici.
 - [Gavà Mar en un día](https://gavamar.si/gava-mar-en-un-dia/): Una propuesta sencilla, sin coche si quieres, para conocer la playa, el pinar y el patrimonio de Gavà en una sola jornada.
-- [La playa de Gavà Mar](https://gavamar.si/playas/): Unos cuatro kilómetros de frente litoral con arena fina, dunas y pinar. Amplia, tranquila entre semana y con servicios completos en temporada de baño.
 - [Dunas, pinos y lagunas](https://gavamar.si/naturaleza/): Gavà Mar es uno de los pocos tramos del litoral metropolitano donde el paisaje natural de la costa sigue a la vista: dunas vivas, pinar y humedales.
 - [Comer y beber en Gavà Mar](https://gavamar.si/comer-y-beber/): Arroces y pescado frente al mar, chiringuitos de temporada, terrazas a la sombra del pinar y cafeterías de barrio.
 - [Dónde dormir en Gavà Mar](https://gavamar.si/dormir/): Hoteles frente al mar, apartamentos turísticos y alojamientos cerca del aeropuerto de Barcelona, a pocos pasos de la playa.
@@ -31,7 +30,7 @@
 - [Profesionales y empresas](https://gavamar.si/profesionales/): Arquitectos, reformas, informática, jardinería, abogados, consultoras, traductores, fotógrafos y más, con sede en Gavà Mar.
 - [Educación e infancia](https://gavamar.si/educacion/): Escuelas, escuela infantil, actividades para niños y clases en Gavà Mar.
 - [Ocio en Gavà Mar](https://gavamar.si/ocio/): Monumentos, huertos de ocio, música y planes diferentes en el barrio.
-- [Directorio de Gavà Mar](https://gavamar.si/directorio/): 174 negocios y profesionales del barrio, cada uno con su ficha: dirección, teléfono, web, valoración y mapa.
+- [Directorio de Gavà Mar](https://gavamar.si/directorio/): 169 negocios y profesionales del barrio, cada uno con su ficha: dirección, teléfono, web, valoración y mapa.
 - [Los Reyes Magos llegan por mar a Gavà Mar: guía del 5 de enero](https://gavamar.si/blog/reyes-magos-llegan-por-mar-gava-mar/): El 5 de enero, a las 17.15 h, Sus Majestades desembarcan junto a la Vela. Horarios, recorrido de la Cabalgata, tramo sin caramelos y consejos para no perderte nada.
 - [El Bosque Encantado de Gavà: horarios, cómo llegar y consejos](https://gavamar.si/blog/bosque-encantado-gava-navidad/): Más de 100.000 luces en el parque Torre Lluc hasta el 5 de enero. Qué días cierra, dónde aparcar gratis y cómo ir desde Gavà Mar.
 - [La Venus de Gavà y las minas de variscita](https://gavamar.si/blog/venus-de-gava-y-las-minas/): La joya neolítica de Gavà: las minas de galería más antiguas de Europa y la figura que se ha convertido en símbolo del municipio.
@@ -57,3 +56,12 @@
 - [Centros sanitarios y farmacias](https://gavamar.si/salud/): Urgencias, hospital de referencia, centros de atención primaria, farmacias del barrio y de guardia, y clínicas privadas de Gavà Mar.
 - [El tiempo en Gavà Mar](https://gavamar.si/el-tiempo/): Previsión para los próximos días, hora a hora, estado del mar, temperatura del agua, índice UV y horas de sol, actualizada al momento.
 - [Agenda de Gavà y Gavà Mar](https://gavamar.si/agenda/): Todo lo que pasa en la ciudad esta Navidad, día a día, con horarios, lugares y precios, y las fiestas fijas del resto del año.
+- [Un día en Gavà Mar](https://gavamar.si/experiencias/un-dia-en-gava-mar/): Playa, pinar, arroz frente al mar y atardecer: la jornada perfecta en el barrio, paso a paso.
+- [Restaurantes frente al mar](https://gavamar.si/experiencias/restaurantes-frente-al-mar/): Arroces, pescado y marisco con los pies casi en la arena. Los restaurantes de primera línea de Gavà Mar.
+- [Las mejores terrazas](https://gavamar.si/experiencias/mejores-terrazas/): Terrazas bajo los pinos, chiringuitos sobre la arena y cafés al sol: dónde sentarse en Gavà Mar.
+- [Vivir en Gavà Mar](https://gavamar.si/experiencias/vivir-en-gava-mar/): Casas entre pinos, playa a la puerta y Barcelona a 30 minutos. Cómo es el día a día en el barrio.
+- [Paseos entre dunas](https://gavamar.si/experiencias/paseos-entre-dunas/): Pasarelas de madera, dunas protegidas, pinar y lagunas: las mejores rutas a pie y en bici.
+- [Gavà Mar con niños](https://gavamar.si/experiencias/gava-mar-con-ninos/): Playa tranquila, parques, karts, patines y actividades: planes para ir con niños.
+- [Escapadas románticas](https://gavamar.si/experiencias/escapadas-romanticas/): Hotel frente al mar, paseo al atardecer y cena con vistas: una escapada en pareja a 20 minutos de Barcelona.
+- [Deportes al aire libre](https://gavamar.si/experiencias/deportes-al-aire-libre/): Tenis, pádel, bici, patines, kitesurf, bodysurf o vela: Gavà Mar es para moverse.
+- [Experiencias destacadas](https://gavamar.si/experiencias/): Ocho maneras de vivir Gavà Mar: un día completo, mesa frente al mar, terrazas, dunas, planes con niños, escapadas y deporte.

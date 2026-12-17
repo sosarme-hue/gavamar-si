@@ -6,9 +6,30 @@ var y=document.querySelectorAll('.yr');for(var i=0;i<y.length;i++)y[i].textConte
 var f=document.querySelector('.search'),r=document.querySelector('.results');
 if(f&&window.GM_INDEX){var q=f.querySelector('input');
  var norm=function(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')};
+ var stem=function(x){return x.replace(/(es|s)$/,'')};
+ var STOP=['de','la','el','en','los','las','del','y','a','un','una','i','les','els','the','in','of','and','to','for','near','cerca','prop','donde','on'];
+ var SYN=[['restaurante','restaurantes','restauracion','comer','comida','gastronomia','arroz','paella','marisco','restaurant','restaurants','food','eat','menjar','dinar','sopar'],
+ ['terraza','terrazas','chiringuito','guingueta','cafe','cafeteria','terrassa','terrace'],
+ ['hotel','hoteles','alojamiento','dormir','hostal','hotels','accommodation','allotjament','stay','sleep'],
+ ['apartamento','apartamentos','turistico','apartment','apartments','apartament','apartaments','holiday'],
+ ['farmacia','farmacias','guardia','pharmacy','pharmacies','farmacies','guardia'],
+ ['inmobiliaria','inmobiliarias','agencia','vivienda','piso','pisos','alquiler','immobiliaria','habitatge','real estate','estate','housing','rent'],
+ ['parking','aparcamiento','aparcar','aparcament'],
+ ['playa','playas','platja','platges','beach','beaches','arena','dunas'],
+ ['autobus','bus','transporte','movilidad','transport','mobilitat','aeropuerto','airport','aeroport','tren','train','l77','l94','l95'],
+ ['salud','medico','hospital','urgencias','salut','health','doctor','emergency','dentista','dentist'],
+ ['tienda','tiendas','comercio','supermercado','botiga','shop','shops','supermarket','store'],
+ ['deporte','deportes','tenis','padel','gimnasio','esport','sport','sports','gym','kitesurf','bici'],
+ ['ninos','nino','familia','infantil','nens','kids','children','family'],
+ ['tiempo','meteo','temps','weather','forecast'],
+ ['historia','historia','history','museo','museu','minas']];
  var go=function(){var k=norm(q.value.trim());if(!k){r.classList.remove('show');return}
-  var w=k.split(/\s+/),out=GM_INDEX.filter(function(p){var h=norm(p.t+' '+p.d+' '+p.k);return w.every(function(x){return h.indexOf(x)>-1})});
-  r.innerHTML=out.length?out.map(function(p){return '<a href="'+p.u+'"><b>'+p.t+'</b><small>'+p.d+'</small></a>'}).join(''):'<a href="https://www.google.com/maps/search/'+encodeURIComponent(q.value+' Gavà Mar')+'" rel="noopener">Nada en la guía. Buscar «'+q.value.replace(/</g,'')+'» en el mapa ↗</a>';
+  var w=k.split(/\s+/).filter(function(x){return x.length>1&&STOP.indexOf(x)<0});if(!w.length)w=[k];
+  var alts=w.map(function(x){var st=stem(x),a=[x,st];SYN.forEach(function(g){if(g.some(function(y){return y==x||stem(y)==st}))a=a.concat(g)});return a});
+  var out=GM_INDEX.map(function(p){var h=norm(p.t+' '+p.d+' '+p.k),t=norm(p.t),sc=0;
+    for(var i=0;i<alts.length;i++){var hit=0;for(var j=0;j<alts[i].length;j++){var y=alts[i][j];if(t.indexOf(y)>-1){hit=Math.max(hit,4)}else if(h.indexOf(y)>-1){hit=Math.max(hit,1)}}if(!hit)return null;sc+=hit}
+    if(p.u.indexOf('/directorio/')!==0)sc+=2;return {p:p,s:sc}}).filter(Boolean).sort(function(a,b){return b.s-a.s}).slice(0,12).map(function(x){return x.p});
+  r.innerHTML=out.length?out.map(function(p){return '<a href="'+p.u+'"><b>'+p.t+'</b><small>'+p.d+'</small></a>'}).join(''):'<a href="https://www.google.com/maps/search/'+encodeURIComponent(q.value+' Gavà Mar')+'" rel="noopener">'+({ca:'Res a la guia. Cerca «',en:'Nothing in the guide. Search «'}[document.documentElement.lang]||'Nada en la guía. Buscar «')+q.value.replace(/</g,'')+({ca:'» al mapa ↗',en:'» on the map ↗'}[document.documentElement.lang]||'» en el mapa ↗')+'</a>';
   r.classList.add('show')};
  q.addEventListener('input',go);f.addEventListener('submit',function(e){e.preventDefault();go();var a=r.querySelector('a');if(a&&r.querySelectorAll('a').length==1)location.href=a.href});
 }

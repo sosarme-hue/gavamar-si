@@ -6,7 +6,7 @@ def add_to(path,extra):
         if p[0]==path: PAGES[i]=p[:5]+(p[5]+extra,)+p[6:]
 IMG=lambda f,alt:f'<img class="ph-img" src="/img/{f}" alt="{alt}" loading="lazy">'
 # ===== PLAYAS
-drop('/playa/')
+drop('/playas/')
 PLAYAS=[
 ('platja-de-gava','Platja de Gavà','La playa principal de Gavà Mar','pasarela-dunas.webp',[
  ('Municipio','Gavà (Baix Llobregat)'),('Longitud','2.700 m'),('Anchura media','61 m'),('Arena','Grano medio, pendiente moderada'),('Orientación','Sur-sudeste'),
