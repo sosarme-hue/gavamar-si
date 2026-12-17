@@ -80,8 +80,8 @@ def doc(path,title,desc,body,lang='es',extra_head='',index_kw=None,search=False)
     h=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}"><link rel="canonical" href="{can}">{alts}
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{can}"><meta property="og:image" content="{SITE}/img/platja-gava-1100.webp"><meta property="og:locale" content="{ {'es':'es_ES','ca':'ca_ES','en':'en_GB'}[lang] }">
-<meta name="theme-color" content="#065f5c"><link rel="icon" href="/img/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/estilo.css">{extra_head}</head>
-<body>{header(path,lang)}<main id="main">{body}</main>{footer(lang)}{s}<script src="/assets/guia.js" defer></script></body></html>'''
+<meta name="theme-color" content="#065f5c"><link rel="icon" href="/img/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/estilo.css?v={ASSET_V}">{extra_head}</head>
+<body>{header(path,lang)}<main id="main">{body}</main>{footer(lang)}{s}<script src="/assets/guia.js?v={ASSET_V}" defer></script></body></html>'''
     d=OUT+path; os.makedirs(d,exist_ok=True)
     open(d+'index.html','w').write(h)
 
@@ -132,6 +132,8 @@ HEADIMG={'/visitar/':('como-llegar-paseo.webp','El paseo marítimo de Gavà Mar'
 def head_img(path):
     if path.startswith('/blog/') and path!='/blog/': return None
     return HEADIMG.get(path,('platja-gava-1100.webp','La playa de Gavà'))
+import hashlib as _h
+ASSET_V=_h.md5((open(BASE+'/estilo.css','rb').read()+open(BASE+'/guia.js','rb').read())).hexdigest()[:8]
 PAGES=[]
 def render_pages():
     for path,label,title,h1,lead,prose,aside,desc,crumb in PAGES:
