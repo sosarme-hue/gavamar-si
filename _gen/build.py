@@ -94,7 +94,7 @@ HEADIMG={'/visitar/':('como-llegar-paseo.webp','El paseo marítimo de Gavà Mar'
 '/playas/platja-de-gava/':('blog-platja-gava-mar.webp','La Platja de Gavà, en Gavà Mar'),
 '/playas/platja-de-l-estany/':('murtra-pasarela.webp','Pasarela junto a l’Estany de la Murtra'),
 '/playas/platja-de-la-murtra/':('platja-murtra.webp','Acceso a la Platja de la Murtra'),
-'/playas/platja-de-les-filipines/':('remolar-filipines.webp','Espacio natural del Remolar-Filipines'),
+'/playas/platja-de-les-filipines/':('platja-filipines-senal.webp','Camino a las playas de la Murtra y la Pineda, junto a les Filipines'),
 '/playas/platja-de-castelldefels/':('playa-castelldefels.webp','Playa de Castelldefels, tramo de la Pineda, con kitesurf'),
 '/naturaleza/':('dunas-gava-mar.webp','Dunas protegidas en la playa de Gavà Mar'),
 '/comer-y-beber/':('comer-esparrec-gava.webp','Espárragos de Gavà en la Fira de l’Espàrrec'),
