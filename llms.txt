@@ -65,3 +65,19 @@
 - [Escapadas románticas](https://gavamar.si/experiencias/escapadas-romanticas/): Hotel frente al mar, paseo al atardecer y cena con vistas: una escapada en pareja a 20 minutos de Barcelona.
 - [Deportes al aire libre](https://gavamar.si/experiencias/deportes-al-aire-libre/): Tenis, pádel, bici, patines, kitesurf, bodysurf o vela: Gavà Mar es para moverse.
 - [Experiencias destacadas](https://gavamar.si/experiencias/): Ocho maneras de vivir Gavà Mar: un día completo, mesa frente al mar, terrazas, dunas, planes con niños, escapadas y deporte.
+- [Platja de Gavà](https://gavamar.si/ca/playas/platja-de-gava/): La platja principal de Gavà Mar. Fitxa completa amb mides, serveis, distintius i accessos.
+- [Platja de Gavà](https://gavamar.si/en/playas/platja-de-gava/): The main beach of Gavà Mar. Full facts: size, facilities, awards and access.
+- [Platja de l’Estany](https://gavamar.si/ca/playas/platja-de-l-estany/): La platja més natural de Gavà. Fitxa completa amb mides, serveis, distintius i accessos.
+- [Platja de l’Estany](https://gavamar.si/en/playas/platja-de-l-estany/): The wildest beach in Gavà. Full facts: size, facilities, awards and access.
+- [Platja de la Murtra](https://gavamar.si/ca/playas/platja-de-la-murtra/): Veïna, ja a Viladecans. Fitxa completa amb mides, serveis, distintius i accessos.
+- [Platja de la Murtra](https://gavamar.si/en/playas/platja-de-la-murtra/): Next door, in Viladecans. Full facts: size, facilities, awards and access.
+- [Platja de les Filipines](https://gavamar.si/ca/playas/platja-de-les-filipines/): Vent, kitesurf i espai protegit. Fitxa completa amb mides, serveis, distintius i accessos.
+- [Platja de les Filipines](https://gavamar.si/en/playas/platja-de-les-filipines/): Wind, kitesurfing and a protected area. Full facts: size, facilities, awards and access.
+- [Platja de Castelldefels](https://gavamar.si/ca/playas/platja-de-castelldefels/): Cinc quilòmetres més cap al Garraf. Fitxa completa amb mides, serveis, distintius i accessos.
+- [Castelldefels Beach](https://gavamar.si/en/playas/platja-de-castelldefels/): Five more kilometres towards the Garraf. Full facts: size, facilities, awards and access.
+- [Les platges de Gavà Mar](https://gavamar.si/ca/playas/): Uns quatre quilòmetres de sorra entre dunes i pins, i a cada banda platges veïnes amb caràcter propi. Tria la teva.
+- [The beaches of Gavà Mar](https://gavamar.si/en/playas/): About four kilometres of sand between dunes and pine trees, with neighbouring beaches of their own character on either side. Pick yours.
+- [Transport i mobilitat](https://gavamar.si/ca/moverse/): Gavà Mar no té tren, però sí diverses línies de bus cap a Barcelona, l’aeroport i Castelldefels. Aquí tens les línies, les parades del barri, els aparcaments i els punts de recàrrega.
+- [Getting around](https://gavamar.si/en/moverse/): Gavà Mar has no train station, but several bus lines run to Barcelona, the airport and Castelldefels. Here are the lines, the local stops, parking and EV charging points.
+- [Centres sanitaris i farmàcies](https://gavamar.si/ca/salud/): Urgències, hospital de referència, centres d’atenció primària, farmàcies del barri i de guàrdia, i clíniques privades de Gavà Mar.
+- [Healthcare and pharmacies](https://gavamar.si/en/salud/): Emergencies, the local hospital, primary care centres, neighbourhood and on-duty pharmacies, and private clinics in Gavà Mar.

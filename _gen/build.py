@@ -40,6 +40,9 @@ MENU_T={'Descubrir':('Descobrir','Discover'),'Qué ver':('Què veure','What to s
 'Servicios':('Serveis','Services'),'Salud':('Salut','Health'),'Farmacia de guardia':('Farmàcia de guàrdia','Pharmacy on duty'),'Transporte':('Transport','Transport'),'Educación':('Educació','Education'),'El tiempo':('El temps','Weather'),'Información práctica':('Informació pràctica','Practical info'),
 'Vivir aquí':('Viure-hi','Living here'),'Vivir en Gavà Mar':('Viure a Gavà Mar','Living in Gavà Mar'),'Inmobiliarias':('Immobiliàries','Real estate'),'Profesionales':('Professionals','Professionals'),'Comercios':('Comerços','Shops'),
 'Directorio':('Directori','Directory'),'Blog':('Blog','Blog')}
+def _lkx(u,lang):
+    a=ALT.get(u.split('#')[0]) if 'ALT' in globals() else None
+    return (a[lang]+('#'+u.split('#')[1] if '#' in u else '')) if a and lang in a else u
 def _mt(n,lang): return n if lang=='es' else MENU_T.get(n,(n,n))[0 if lang=='ca' else 1]
 NAV=[(n,u) for _,_,subs in MENU for n,u in subs]+[(n,u) for n,u,subs in MENU if not subs]
 SIS=[('Castelldefels','castelldefels'),('Sitges','sitges'),('Vilanova i la Geltrú','vilanova'),('Garraf','garraf'),('Sant Pere de Ribes','santperederibes'),('Sant Cugat del Vallès','santcugat'),('Vilafranca del Penedès','vilafranca'),('Calafell','calafell'),('Salou','salou'),('Cadaqués','cadaques'),('Eivissa','eivissa')]
@@ -68,13 +71,14 @@ HOMES={'es':'/','ca':'/ca/','en':'/en/'}
 
 def header(path,lang):
     t=T[lang]
-    langs=''.join('<a href="%s"%s hreflang="%s">%s</a>'%(HOMES[l],' class="on" aria-current="true"' if l==lang else '',l,l.upper()) for l in ('es','ca','en'))
+    _a=(ALT.get(path) if 'ALT' in globals() else None) or HOMES
+    langs=''.join('<a href="%s"%s hreflang="%s">%s</a>'%(_a.get(l,HOMES[l]),' class="on" aria-current="true"' if l==lang else '',l,l.upper()) for l in ('es','ca','en'))
     def _on(u): u=u.split('#')[0]; return path==u or (u!='/' and path.startswith(u))
     nav=''
     for n,u,subs in MENU:
         cur=' aria-current="page"' if (_on(u) or any(_on(x) for _,x in subs)) else ''
         if subs:
-            sub=''.join(f'<li><a href="{x}">{_mt(m,lang)}</a></li>' for m,x in subs)
+            sub=''.join(f'<li><a href="{_lkx(x,lang)}">{_mt(m,lang)}</a></li>' for m,x in subs)
             nav+=f'<li class="dd"><a href="{u}"{cur} aria-haspopup="true">{_mt(n,lang)}<span class="car" aria-hidden="true">▾</span></a><ul class="sub">{sub}</ul></li>'
         else: nav+=f'<li><a href="{u}"{cur}>{_mt(n,lang)}</a></li>'
     return f'''<a class="skip" href="#main">Saltar al contenido</a>
@@ -96,7 +100,8 @@ def footer(lang):
 
 def doc(path,title,desc,body,lang='es',extra_head='',index_kw=None,search=False):
     can=SITE+path
-    alts=''.join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{u}">' for l,u in HOMES.items()) if path in HOMES.values() else ''
+    _alt=HOMES if path in HOMES.values() else (ALT.get(path) if 'ALT' in globals() else None)
+    alts=(''.join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{u}">' for l,u in _alt.items())+f'<link rel="alternate" hreflang="x-default" href="{SITE}{_alt["es"]}">') if _alt else ''
     s='<script>window.GM_INDEX='+json.dumps(INDEX,ensure_ascii=False)+'</script>' if search else ''
     h=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}"><link rel="canonical" href="{can}">{alts}
@@ -182,7 +187,10 @@ def render_pages():
         fig=f'<figure class="phfig"><img src="/img/{hi[0]}" alt="{html.escape(hi[1])}" fetchpriority="high"><figcaption>{html.escape(hi[1])}</figcaption></figure>' if hi else ''
         body=f'''<section class="phead{' hi' if hi else ''}"><div class="w"><div class="phtx">{cr}<span class="label">{label}</span><h1>{h1}</h1><p class="lead">{lead}</p></div>{fig}</div></section>
 <div class="w page"><article class="prose">{prose}</article><aside class="aside">{aside}{ASIDE_STD}</aside></div>'''
-        doc(path,title,desc,body,extra_head=page_ld(path,h1,desc))
+        lang=LANGPAGE.get(path,'es') if 'LANGPAGE' in globals() else 'es'
+        if lang!='es':
+            body=_tr(body.replace('<a href="/">Inicio</a>',f'<a href="{HOMES[lang]}">Inicio</a>'),lang)
+        doc(path,title,desc,body,lang=lang,extra_head=page_ld(path,h1,desc))
 
 ASIDE_STD=f'''<div class="panel"><h3>¿Falta algo o ha cambiado?</h3><p>Esta guía la mejoramos entre todos. Si ves un dato que no es correcto, avísanos.</p><a class="btn" href="/tu-opinion/">Corregir un dato</a></div>
 <div class="panel"><h3>Información oficial</h3><p>Horarios, normas y trámites pueden cambiar. Confírmalos siempre en la web del Ajuntament de Gavà.</p><a href="{AJ}" rel="noopener">gavaciutat.cat ↗</a></div>'''
@@ -405,6 +413,7 @@ exec(open(BASE+'/historia.py').read())
 exec(open(BASE+'/paginas4.py').read())
 exec(open(BASE+'/agenda.py').read())
 exec(open(BASE+'/experiencias.py').read())
+exec(open(BASE+'/i18n.py').read())
 render_pages()
 for _b in BIZ: ficha(_b)
 HOME={
@@ -479,6 +488,7 @@ for lang,c in HOME.items():
 <section class="band soft"><div class="w"><div class="head"><h2>{c['dirT']}</h2><a href="/directorio/">{c['dirA']}</a></div>{fichas_cards([b for b in BIZ if b['sec'] in ('comer','dormir','deporte')][:0] or sorted(BIZ,key=lambda b:-(b.get('votes_count') or 0))[:6])}</div></section>
 <section class="band join"><div class="w"><span class="label" style="color:#f6c453">{T[lang]['c2']}</span><h2>{c['jT']}</h2><p>{c['jP']}</p><div class="grid g4">{jj}</div></div></section>
 <section class="band"><div class="w"><h2>{c['ofT']}</h2><p>{c['ofP']}</p><div class="tagrow">{of}</div></div></section>'''
+    if lang!='es': body=_lk(body,lang)
     INDEX.clear(); INDEX.extend(INDEX_HOME)
     doc(HOMES[lang],c['title'],c['desc'],body,lang=lang,search=True,
         extra_head='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"WebSite","name":"Gavà Mar Sí","url":SITE+HOMES[lang],"inLanguage":lang,"publisher":{"@type":"Organization","name":"Gavà Mar Sí","url":SITE,"logo":SITE+"/img/favicon.svg","email":MAIL,"parentOrganization":{"@type":"Organization","name":"Guias.ai","url":"https://guias.ai/"}},"about":{"@type":"Place","name":"Gavà Mar","address":{"@type":"PostalAddress","addressLocality":"Gavà","addressRegion":"Barcelona","addressCountry":"ES"},"geo":{"@type":"GeoCoordinates","latitude":41.268,"longitude":2.024}}},ensure_ascii=False)+'</script>')
