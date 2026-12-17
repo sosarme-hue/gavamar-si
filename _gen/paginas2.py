@@ -22,7 +22,7 @@ PLAYAS=[
  ('Protección','Dentro de la Reserva Natural del Delta del Llobregat y de la red Natura 2000'),('Calidad del agua','Excelente según la ACA'),
  ('Servicios','Socorrismo, duchas, accesos adaptados, actividades náuticas y alquiler de sombrillas en temporada'),('Junto a','El último camping de primera línea que queda en el delta del Llobregat')],
  '<p>Pequeña y salvaje, al lado de l’Estany de la Murtra. Ideal para quien busca menos gente y paisaje de delta: dunas, carrizo y aves.</p>'),
-('platja-de-la-murtra','Platja de la Murtra','Vecina, ya en Viladecans','estany-murtra.webp',[
+('platja-de-la-murtra','Platja de la Murtra','Vecina, ya en Viladecans','platja-murtra.webp',[
  ('Municipio','Viladecans'),('Ubicación','Al este del canal de la Murtra, junto al Estany de la Murtra'),('Entorno','Natural, en el delta del Llobregat'),('Servicios','Chiringuitos y aparcamiento en temporada'),('Cómo llegar','Por la autovía de Castelldefels (C-31), desvío de la Murtra')],
  '<p>La continuación natural de la playa de Gavà hacia el aeropuerto. Ambiente tranquilo, con chiringuitos de temporada.</p>'),
 ('platja-de-les-filipines','Platja de les Filipines','Viento, kitesurf y espacio protegido','remolar-filipines.webp',[
