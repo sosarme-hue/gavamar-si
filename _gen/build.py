@@ -274,12 +274,7 @@ kw='naturaleza dunas pinar pinos murtra estany laguna aves canyars delta rutas b
 # ---------- COMER
 page('/comer-y-beber/','Comer y beber','Dónde comer en Gavà Mar: arroces, chiringuitos y terrazas | Gavà Mar Sí','Comer y beber en <i>Gavà Mar</i>',
 'Arroces y pescado frente al mar, chiringuitos de temporada, terrazas a la sombra del pinar y cafeterías de barrio.',
-f'''<h2>Qué encontrarás</h2><div class="grid g2">
-<div class="panel"><h3>Arroces y pescado</h3><p>Restaurantes del frente marítimo y del barrio con cocina mediterránea. Reserva en fin de semana y en verano.</p></div>
-<div class="panel"><h3>Chiringuitos</h3><p>Abren en temporada de playa, con terraza en la arena. Horarios variables según el tiempo.</p></div>
-<div class="panel"><h3>Cafés y desayunos</h3><p>Para empezar el día antes del paseo o recuperarse después de la playa.</p></div>
-<div class="panel"><h3>Heladerías y para llevar</h3><p>Opciones rápidas cerca de los accesos a la playa.</p></div></div>
-<h2>Directorio</h2><p>Estamos dando de alta los locales de Gavà Mar uno a uno, con datos comprobados. Mientras tanto, puedes <a href="{MAPS('restaurantes')}" rel="noopener">verlos en el mapa ↗</a>.</p>
+f'''<h2>Directorio</h2><p>Estamos dando de alta los locales de Gavà Mar uno a uno, con datos comprobados. Mientras tanto, puedes <a href="{MAPS('restaurantes')}" rel="noopener">verlos en el mapa ↗</a>.</p>
 <div class="note ok">¿Tienes un restaurante, bar o chiringuito en Gavà Mar? <a href="/anade-tu-negocio/">Añádelo gratis a la guía</a>.</div>''',
 kw='comer restaurante arroz paella pescado chiringuito bar cafe terraza heladeria cenar')
 
