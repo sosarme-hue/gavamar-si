@@ -107,3 +107,4 @@ h2,h3{clear:both}
 .phfig figcaption{font-size:12px;color:#777;margin-top:6px;text-align:right}
 @media(max-width:860px){.phead.hi .w{grid-template-columns:1fr;gap:16px}.phfig img{margin:0 auto;max-height:300px}.phfig figcaption{text-align:center}}
 .note.warn{background:#fde8e6;color:#8a1c12}.hint{font-size:13px;color:#666;margin:4px 0 12px}.f input[type=file]{padding:10px;background:#fff;border:1px dashed var(--line);border-radius:12px;width:100%}
+.guardbox{background:#e6f4f1;border:2px solid var(--sea);border-radius:18px;padding:20px 24px;margin:0 0 22px}.guardbox h2{margin:0 0 8px;font-size:24px}.btn.big{font-size:17px;padding:14px 22px}.guardbox .small{font-size:14px;margin:8px 0 0}
